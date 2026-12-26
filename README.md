@@ -2,7 +2,7 @@
 
 Work for the [Solieum — Solana Layer 2 Testnet Builder Bounty](https://dorahacks.io/hackathon/solieum-testnet-bounty/detail).
 
-**Status: Task 1 and Task 2 complete. Task 3 is still to do.**
+**Status: Task 1, Task 2 and Task 3 complete. Final write-up, video and submission remain.**
 
 Network: Solieum public testnet, **chain id 6666**, RPC `https://rpc.testnet.solieum.com/solana`.
 Test SOL has no value. Nothing here uses mainnet funds.
@@ -23,6 +23,7 @@ Send the printed **payer** address to the [testnet faucet](https://faucet.solieu
 npm run task1:transfers   # sends three 0.001 SOL testnet transfers, waits for confirmation, writes results/task1-transfers.json
 npm run task1:fail        # sends an intentionally unaffordable transfer, writes results/task1-failure.json
 npm run task2:test        # deploys Cradle's EVM bytecode to a local test chain and runs the StudyLog tests
+npm run task3:test        # deploys the fixed unsafe_math sample and runs its tests
 ```
 
 The scripts read keypairs from `~/.solieum-bounty/`. They are never committed; `.gitignore` also excludes common key file names.
@@ -82,9 +83,27 @@ Full test statements, accounts, and transaction hashes: [`results/task2/local-te
 
 **How would this reach Solieum?** CradleScript is compiled by CRADLE to a native Solana program (the source in this repo produced both Solidity and a Solana program from the same `.cradle` file). Solieum runs a fork of Agave's SVM, so a program compiled for Solana executes unchanged. On Solieum's public networks the program set is fixed at launch: programs are registered at node startup rather than deployed by a transaction. So this contract would have to be included in that registered program set (for example when a chain is launched), after which a wallet would sign transactions that call its actions. The bounty deliberately does not ask us to deploy it. See the official [developer docs](https://solieum.com/developers) and [Solve framework notes](https://solieum.com/solve).
 
+## Task 3 — Fix one vulnerable sample: `unsafe_math`
+
+- Original sample: [`contracts/unsafe_math.original.cradle`](contracts/unsafe_math.original.cradle)
+- Fixed sample: [`contracts/unsafe_math.fixed.cradle`](contracts/unsafe_math.fixed.cradle)
+- Before the fix: **USVE-DIV-001 (error)** — division by `rate`, not proven non-zero — and **USVE-ARITH-001 (error)** — unchecked multiplication in `scale`. There were 4 note-level findings too.
+- After the fix: **0 findings**, `ok: true`, `evmOk: true`, `solanaOk: true`.
+
+**What was wrong and what I changed**
+
+- `compute(x)` did `x / rate`. `rate` starts at 0 and `setRate` accepted 0, so a caller could hit division by zero. I added `ensure(rate > 0, InvalidInput)` and used `checked_div`.
+- `scale(x)` did `x * 1000000` without a guard. I changed it to `checked_mul`.
+- `setRate(0)` now fails early (`ensure(r > 0, InvalidInput)`).
+- I also added the `RateSet`, `Computed` and `Scaled` events and a `totalValue()` read action to clear the remaining note-level findings.
+
+**How the original could be abused.** Anyone could call `compute` while the rate was still 0, causing a division-by-zero failure; and anyone could pass a huge `x` to `scale` that does not fit after multiplying by 1,000,000. On the EVM output, Solidity 0.8's runtime turns those two cases into a revert (Panic 18 / 17) rather than silently changing the stored value. But the CradleScript source itself encodes neither invariant and USVE rates both findings High — so the fix makes the checks explicit at the source level. (Probe: [`results/task3/original-behavior-probe.txt`](results/task3/original-behavior-probe.txt).)
+
+**Tests after the fix** (`npm run task3:test`): a call to `compute` before setting a rate is rejected; `setRate(0)` is rejected; `setRate(2)` then `compute(10)` gives 5 (also readable via `totalValue()`); `scale(3)` gives 3,000,000; `scale(2^64-1)` is rejected rather than wrapping. Deployment + three state-changing transactions are recorded in [`results/task3/local-test-results.json`](results/task3/local-test-results.json); the before/after compile results are [`compile-before.json`](results/task3/compile-before.json) and [`compile-after.json`](results/task3/compile-after.json).
+
 ## Notes
 
 - The public RPC does not provide `getTransaction` or `getBlock`; the scripts use `getSignatureStatuses` / `getBalance` and the explorer.
 - `getTransactionDetail` is a Solieum-specific RPC method used here to read `blockTime` and `slot`.
 - Transaction timestamps come from the explorer's `blockTime` and are shown in UTC+8.
-- This repository is in progress; Task 2 (CradleScript contract) and Task 3 (fix a vulnerable sample) will be added here.
+- This repository is in progress; the final write-up and video still need to be added.

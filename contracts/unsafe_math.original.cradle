@@ -1,0 +1,29 @@
+// CradleScript — deliberately UNSAFE math, to demonstrate the USVE analyzers.
+// Reference/demo: USVE is EXPECTED to block it. Secure counterpart: safe_math.cradle.
+// Verify it:  cradle verify examples/unsafe_math.cradle
+//   compute(): division by `rate` (not proven non-zero) -> USVE-DIV-001   (High)
+//   scale():   unchecked multiplication                  -> USVE-ARITH-001 (High)
+
+blueprint UnsafeMath {
+    store {
+        total: u64 = 0;
+        rate: u64 = 0;
+    }
+
+    setup {}
+
+    // ▸ action setRate(r: u64)  —  writes rate
+    action setRate(r: u64) {
+        rate = r;
+    }
+
+    // ▸ action compute(x: u64)  —  writes total
+    action compute(x: u64) {
+        total = x / rate;          // USVE-DIV-001: divisor not proven non-zero
+    }
+
+    // ▸ action scale(x: u64)  —  writes total
+    action scale(x: u64) {
+        total = x * 1000000;       // USVE-ARITH-001: unchecked multiplication
+    }
+}

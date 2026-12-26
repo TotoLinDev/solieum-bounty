@@ -1,0 +1,40 @@
+// CradleScript — FIXED unsafe_math sample (Task 3).
+// Original findings: USVE-DIV-001 (division by a value not proven non-zero)
+// and USVE-ARITH-001 (unchecked multiplication).
+// Fix: require a non-zero divisor; use checked_div and checked_mul.
+// I also added events and totalValue() to clear the note-level findings.
+
+blueprint UnsafeMath {
+    store {
+        total: u64 = 0;
+        rate: u64 = 0;
+    }
+
+    signal RateSet(by: address, rate: u64);
+    signal Computed(by: address, input: u64, result: u64);
+    signal Scaled(by: address, input: u64, result: u64);
+
+    setup {}
+
+    // ▸ action setRate(r: u64)  —  writes rate
+    action setRate(r: u64) {
+        ensure(r > 0, InvalidInput);
+        rate = r;
+        announce RateSet(sender, r);
+    }
+
+    // ▸ action compute(x: u64)  —  writes total
+    action compute(x: u64) {
+        ensure(rate > 0, InvalidInput);
+        total = checked_div(x, rate);
+        announce Computed(sender, x, total);
+    }
+
+    // ▸ action scale(x: u64)  —  writes total
+    action scale(x: u64) {
+        total = checked_mul(x, 1000000);
+        announce Scaled(sender, x, total);
+    }
+
+    read action totalValue() -> u64 { give total; }
+}

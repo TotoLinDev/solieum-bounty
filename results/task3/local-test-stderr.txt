@@ -1,0 +1,13 @@
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_darwin_arm64_137.node'
+Require stack:
+- /Users/totolin/Documents/solieum-bounty/node_modules/ganache/node_modules/@trufflesuite/uws-js-unofficial/src/uws.js
+- /Users/totolin/Documents/solieum-bounty/node_modules/ganache/dist/node/core.js
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+testing compute while rate = 0
+testing setRate(0)
+sending setRate(2)
+sending compute(10) with rate 2

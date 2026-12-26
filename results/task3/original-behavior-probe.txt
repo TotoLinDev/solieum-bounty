@@ -1,0 +1,11 @@
+Local ganache probe of the original unsafe_math.cradle EVM output (before the fix)
+
+compute(10) while rate = 0 -> REVERT: Panic due to DIVIDE_BY_ZERO(18)
+setRate(2) -> rate = 2
+scale(2^64-1) -> REVERT: Panic due to OVERFLOW(17)
+
+Observation: the Solidity 0.8 output adds runtime overflow checks, so on this EVM
+path the original calls revert rather than silently wrapping. The CradleScript
+source itself still has no explicit guard and USVE rates both findings High
+(USVE-DIV-001, USVE-ARITH-001). The fix makes the invariant explicit in the
+source with ensure + checked_div / checked_mul.

@@ -1,0 +1,76 @@
+{
+  "testEnvironment": "local EVM via ganache 7.9.2 (hardfork shanghai)",
+  "contract": "UnsafeMath (fixed)",
+  "address": "0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab",
+  "owner": "0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1",
+  "tests": [
+    {
+      "name": "compute rejected while rate = 0",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "name": "setRate(0) rejected",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "name": "rate after setRate(2)",
+      "actual": 2,
+      "expected": 2,
+      "ok": true
+    },
+    {
+      "name": "total after compute(10) with rate 2",
+      "actual": 5,
+      "expected": 5,
+      "ok": true
+    },
+    {
+      "name": "computed value exposed by totalValue()",
+      "actual": 5,
+      "expected": 5,
+      "ok": true
+    },
+    {
+      "name": "total after scale(3)",
+      "actual": 3000000,
+      "expected": 3000000,
+      "ok": true
+    },
+    {
+      "name": "scale(2^64-1) rejected instead of wrapping",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    }
+  ],
+  "transactions": [
+    {
+      "step": "deploy UnsafeMath (fixed)",
+      "txHash": "0x19082a47967ec35ab877c12066687f4ae5ce67578bc4351f87811fd2c2f71e3f",
+      "blockNumber": 1,
+      "gasUsed": "368698"
+    },
+    {
+      "step": "setRate(2)",
+      "txHash": "0x617a3526cfd32d1f31518ff2e251d51ff8d5d0efbcdcd9a961481cbed2b990e3",
+      "blockNumber": 2,
+      "gasUsed": "45520"
+    },
+    {
+      "step": "compute(10)",
+      "txHash": "0xdb97aa28846127f45b40fd660068b07ef4f9447514d922b2da1f4941b28add32",
+      "blockNumber": 3,
+      "gasUsed": "29361"
+    },
+    {
+      "step": "scale(3)",
+      "txHash": "0xa0887dbe41375f96eef9a590a225074f9fceef70acf3e8c8342593339f92794a",
+      "blockNumber": 4,
+      "gasUsed": "29000"
+    }
+  ]
+}
