@@ -1,0 +1,117 @@
+{
+  "testEnvironment": "local EVM via ganache 7.9.2 (hardfork shanghai)",
+  "contract": "StudyLog",
+  "address": "0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab",
+  "owner": "0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1",
+  "secondAccount": "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+  "tests": [
+    {
+      "name": "initial goal",
+      "actual": 60,
+      "expected": 60,
+      "ok": true
+    },
+    {
+      "name": "initial total",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "name": "initial owner minutes",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "name": "initial second account minutes",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "name": "owner minutes after 30",
+      "actual": 30,
+      "expected": 30,
+      "ok": true
+    },
+    {
+      "name": "total after 30",
+      "actual": 30,
+      "expected": 30,
+      "ok": true
+    },
+    {
+      "name": "second account minutes",
+      "actual": 15,
+      "expected": 15,
+      "ok": true
+    },
+    {
+      "name": "total after 15 more",
+      "actual": 45,
+      "expected": 45,
+      "ok": true
+    },
+    {
+      "name": "goal after setGoal(90)",
+      "actual": 90,
+      "expected": 90,
+      "ok": true
+    },
+    {
+      "name": "non-owner setGoal rejected",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "name": "logMinutes(0) rejected",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "name": "final total",
+      "actual": 45,
+      "expected": 45,
+      "ok": true
+    },
+    {
+      "name": "final goal",
+      "actual": 90,
+      "expected": 90,
+      "ok": true
+    }
+  ],
+  "transactions": [
+    {
+      "step": "deploy StudyLog",
+      "txHash": "0xcc9e32e2781d331d55659a6d9033dfa3b299bc8ee499f1d57a0b89a6ec1f9265",
+      "blockNumber": 1,
+      "gasUsed": "524208"
+    },
+    {
+      "step": "logMinutes(30) by owner",
+      "txHash": "0x5c4d1b2953d0052de41c7e5378abe5f370f9163a610846beddcf36f93a50479a",
+      "blockNumber": 2,
+      "gasUsed": "69049"
+    },
+    {
+      "step": "logMinutes(15) by second account",
+      "txHash": "0x1856cd63e34baddd8d5c0395aea0f5210c1a59b1793b2a7aaee64c195bf168fd",
+      "blockNumber": 3,
+      "gasUsed": "51949"
+    },
+    {
+      "step": "setGoal(90) by owner",
+      "txHash": "0x600eddefa639273189e01a054233f789989f6163b3e18b44a008e1c94ffe9a30",
+      "blockNumber": 4,
+      "gasUsed": "28588"
+    }
+  ],
+  "rejectedCalls": {
+    "nonOwnerSetGoal": "missing revert data",
+    "logMinutesZero": "rejected (InvalidInput)"
+  }
+}

@@ -2,7 +2,7 @@
 
 Work for the [Solieum — Solana Layer 2 Testnet Builder Bounty](https://dorahacks.io/hackathon/solieum-testnet-bounty/detail).
 
-**Status: Task 1 complete. Task 2 and Task 3 are still to do.**
+**Status: Task 1 and Task 2 complete. Task 3 is still to do.**
 
 Network: Solieum public testnet, **chain id 6666**, RPC `https://rpc.testnet.solieum.com/solana`.
 Test SOL has no value. Nothing here uses mainnet funds.
@@ -22,9 +22,12 @@ Send the printed **payer** address to the [testnet faucet](https://faucet.solieu
 ```bash
 npm run task1:transfers   # sends three 0.001 SOL testnet transfers, waits for confirmation, writes results/task1-transfers.json
 npm run task1:fail        # sends an intentionally unaffordable transfer, writes results/task1-failure.json
+npm run task2:test        # deploys Cradle's EVM bytecode to a local test chain and runs the StudyLog tests
 ```
 
 The scripts read keypairs from `~/.solieum-bounty/`. They are never committed; `.gitignore` also excludes common key file names.
+
+`npm run task2:test` starts a temporary local EVM (ganache), so no wallet or public network is needed.
 
 ## Task 1 — testnet transfers and error
 
@@ -52,6 +55,32 @@ Program 11111111111111111111111111111111 failed: custom program error: 0x1
 ```
 
 Balance before and after: both 96,985,000 lamports (no fee). Full response: [`results/task1-failure.json`](results/task1-failure.json).
+
+## Task 2 — StudyLog (CradleScript)
+
+[`contracts/studylog.cradle`](contracts/studylog.cradle) is a small original CradleScript contract. Its owner sets a study goal; anyone can log their own study minutes; read actions expose each address's minutes, the total, and the goal.
+
+- Built in **Solve · Cradle Studio** in CradleScript mode.
+- Compile result: `ok: true`, `evmOk: true`, `solanaOk: true`, **0 USVE findings**.
+- solc: v0.8.35+commit.47b9dedd; EVM bytecode: 2,233 bytes; generated Solana program: 4,513 B.
+- Build artifacts: [`results/task2/`](results/task2/) (`studylog.evm.sol`, `studylog.solana.rs`, `abi.json`, `bytecode.txt`, `compile-result.json`).
+- Screenshot: [Cradle Studio compile result](docs/screenshots/cradle-studylog-compiled.png).
+
+**Test transactions.** Cradle's compiler has no hosted test runner in the Studio at the time I used it, so I deployed the Cradle-emitted EVM bytecode to a temporary local EVM chain (ganache 7.9.2, hardfork shanghai) and sent transactions through ethers. This is the test environment used for the results below — not a public testnet.
+
+| Step | Result |
+|---|---|
+| Deploy `StudyLog` | address `0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab` (local chain) |
+| Initial state | goal 60, total 0 |
+| `logMinutes(30)` by owner | owner minutes 30, total 30 |
+| `logMinutes(15)` by a second account | that account 15, total 45 |
+| `setGoal(90)` by owner | goal 90 |
+| `setGoal(120)` by a non-owner | rejected |
+| `logMinutes(0)` | rejected (`InvalidInput`) |
+
+Full test statements, accounts, and transaction hashes: [`results/task2/local-test-results.json`](results/task2/local-test-results.json). Run with `npm run task2:test`.
+
+**How would this reach Solieum?** CradleScript is compiled by CRADLE to a native Solana program (the source in this repo produced both Solidity and a Solana program from the same `.cradle` file). Solieum runs a fork of Agave's SVM, so a program compiled for Solana executes unchanged. On Solieum's public networks the program set is fixed at launch: programs are registered at node startup rather than deployed by a transaction. So this contract would have to be included in that registered program set (for example when a chain is launched), after which a wallet would sign transactions that call its actions. The bounty deliberately does not ask us to deploy it. See the official [developer docs](https://solieum.com/developers) and [Solve framework notes](https://solieum.com/solve).
 
 ## Notes
 

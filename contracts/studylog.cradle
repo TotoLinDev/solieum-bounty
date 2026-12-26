@@ -1,0 +1,43 @@
+// studylog — built with Solve - Cradle Studio (CradleScript). One source → EVM + Solana.
+// Compile & deploy in Solve - Cradle Studio (Deploy panel), or: cradle build studylog.cradle.
+// CradleScript — StudyLog: record study minutes and an owner-set goal.
+// Original work for the Solieum Testnet Builder Bounty.
+
+blueprint StudyLog {
+    store {
+        owner: address protected = sender;
+        dailyGoal: u64 = 60;
+        totalMinutes: u64 = 0;
+        studyMinutes: map<address, u64>;
+    }
+
+    // ▸ signal Logged(who: address, added: u64, total: u64)  —  on-chain log emitted by logMinutes
+    signal Logged(who: address, added: u64, total: u64);
+    // ▸ signal GoalChanged(by: address, newGoal: u64)  —  on-chain log emitted by setGoal
+    signal GoalChanged(by: address, newGoal: u64);
+
+    setup {}
+
+    // ▸ action logMinutes(minutesToAdd: u64)  —  guards: InvalidInput; emits Logged; writes studyMinutes, totalMinutes
+    action logMinutes(minutesToAdd: u64) {
+        ensure(minutesToAdd > 0, InvalidInput);
+        studyMinutes[sender] = checked_add(studyMinutes[sender], minutesToAdd);
+        totalMinutes = checked_add(totalMinutes, minutesToAdd);
+        announce Logged(sender, minutesToAdd, studyMinutes[sender]);
+    }
+
+    // ▸ action setGoal(newGoal: u64)  —  owner-only; guards: NotOwner, InvalidInput; emits GoalChanged; writes dailyGoal
+    action setGoal(newGoal: u64) {
+        ensure(sender == owner, NotOwner);
+        ensure(newGoal > 0, InvalidInput);
+        dailyGoal = newGoal;
+        announce GoalChanged(sender, newGoal);
+    }
+
+    // ▸ action minutesOf(who: address)  —  view (read-only); returns u64
+    read action minutesOf(who: address) -> u64 { give studyMinutes[who]; }
+    // ▸ action total()  —  view (read-only); returns u64
+    read action total() -> u64 { give totalMinutes; }
+    // ▸ action goal()  —  view (read-only); returns u64
+    read action goal() -> u64 { give dailyGoal; }
+}

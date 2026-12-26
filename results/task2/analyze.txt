@@ -1,0 +1,8 @@
+QRRO resource analysis for `StudyLog`
+
+  required capabilities: State, Events, CheckedArithmetic
+
+  [evm] ~93080 gas @ 20 gwei — gas (OK)
+      note: gas is an illustrative ballpark, not solc/evm-measured
+  [solana] 193 B / 2230 CU (limit 1232 B / 1.4M CU) — CU (OK)
+      note: tx size & CU are illustrative ballparks, not measured on-chain
