@@ -1,20 +1,20 @@
-# Two-minute walkthrough video
+# Video notes
 
-**Video:** [`demo.mp4`](demo.mp4) — 2:06, 1280×720, 30 fps, H.264 + AAC.
+[`demo.mp4`](demo.mp4) — 2:06, 1280×720, 30 fps, H.264 + AAC.
 
-The video is a narrated walkthrough built from the actual results in this repository and the real Cradle Studio compile screen. The narration was generated with macOS `say` (voice: Samantha). No transaction, balance, or compiler result is invented.
+This is the short version. The numbers come from files in `results/`, and the Cradle shot is from my own Studio screen.
 
-| Time | Section | On screen |
+| Time | Section | What's on screen |
 |---|---|---|
 | 0:00 – 0:12 | Intro | StudyLog · Solieum Testnet Builder Bounty |
 | 0:12 – 0:35 | Task 1 | three confirmed transfers: 17:29:34 / :38 / :44 UTC+8, slots 1158–1160 |
 | 0:35 – 0:55 | Task 1 failure | JSON-RPC -32002, insufficient lamports, balance unchanged |
-| 0:55 – 1:14 | Task 2 | StudyLog CradleScript, 0 USVE findings, actual Cradle Studio screenshot |
+| 0:55 – 1:14 | Task 2 | StudyLog CradleScript, 0 USVE findings, Cradle Studio compile screen |
 | 1:14 – 1:33 | Task 2 tests | logMinutes 30 + 15, goal 90, owner guard, rejected inputs |
 | 1:33 – 1:53 | Task 3 | unsafe_math before → after, checked_div / checked_mul |
-| 1:53 – 2:06 | Task 4 + close | six real friction points, links to WRITEUP and README |
+| 1:53 – 2:06 | Task 4 + close | six friction points, links to WRITEUP and README |
 
-## Narration
+## Transcript
 
 1. Hello. This is my two-minute walkthrough for the Solieum Testnet Builder Bounty. I will show the three build tasks and the real friction I hit, using only the Solieum public testnet, chain six six six six.
 2. Task one. I wrote a Node script with Solana web three J S, version one. It sends and reads back results using getSignatureStatuses and getBalance. Three transfers of zero point zero zero one S O L landed in slots eleven fifty-eight, eleven fifty-nine and eleven sixty. All were confirmed. The payer balance went from zero point one to zero point zero nine six nine eight five S O L. The transaction and block links are in the repository.

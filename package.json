@@ -1,7 +1,7 @@
 {
   "name": "solieum-bounty",
   "version": "1.0.0",
-  "description": "Solieum Testnet Builder Bounty — testnet transfer and CradleScript work",
+  "description": "My Solieum Testnet Builder Bounty submission: testnet transfers, StudyLog in CradleScript, unsafe_math fix, and a write-up.",
   "main": "index.js",
   "scripts": {
     "check": "node scripts/check-connection.mjs",
@@ -12,7 +12,11 @@
     "task3:test": "node scripts/task3-local-test.mjs"
   },
   "keywords": [],
-  "author": "",
+  "author": "TotoLinDev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TotoLinDev/solieum-bounty.git"
+  },
   "license": "ISC",
   "type": "module",
   "dependencies": {
