@@ -1,0 +1,19 @@
+{
+  "name": "solieum-bounty",
+  "version": "1.0.0",
+  "description": "Solieum Testnet Builder Bounty — testnet transfer and CradleScript work",
+  "main": "index.js",
+  "scripts": {
+    "check": "node scripts/check-connection.mjs",
+    "wallet:new": "node scripts/create-test-wallets.mjs",
+    "task1:transfers": "node scripts/task1-transfers.mjs results/task1-transfers.json",
+    "task1:fail": "node scripts/task1-failing-transaction.mjs results/task1-failure.json"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@solana/web3.js": "^1.99.0"
+  }
+}

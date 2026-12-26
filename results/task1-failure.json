@@ -1,0 +1,39 @@
+{
+  "attemptedAtUTC8": "2026-12-26T09:30:21.343Z",
+  "rpc": "https://rpc.testnet.solieum.com/solana",
+  "payer": "5d2pPVHLn4VSKQv6FGYUCWa8Ew37e4YhV1JSHt18QZuZ",
+  "recipient": "9S1W3hxbrz4memuVcGNQboQzKhF1oACcRbcpLuxAo1Wj",
+  "intendedAmountLamports": 100000000000,
+  "balanceBefore": 96985000,
+  "balanceAfter": 96985000,
+  "blockhash": "96U92J8xWXwhbLMLsfNwFJ4rE4uHcwTDjb8tmRg476ib",
+  "httpStatus": 200,
+  "jsonRpcResponse": {
+    "error": {
+      "code": -32002,
+      "data": {
+        "accounts": null,
+        "err": {
+          "InstructionError": [
+            0,
+            {
+              "Custom": 1
+            }
+          ]
+        },
+        "innerInstructions": null,
+        "logs": [
+          "Program 11111111111111111111111111111111 invoke [1]",
+          "Transfer: insufficient lamports 96980000, need 100000000000",
+          "Program 11111111111111111111111111111111 failed: custom program error: 0x1"
+        ],
+        "returnData": null,
+        "unitsConsumed": null
+      },
+      "message": "Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1"
+    },
+    "id": 1,
+    "jsonrpc": "2.0"
+  },
+  "unexpectedSuccess": false
+}
