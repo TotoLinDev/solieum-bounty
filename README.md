@@ -2,7 +2,9 @@
 
 Work for the [Solieum — Solana Layer 2 Testnet Builder Bounty](https://dorahacks.io/hackathon/solieum-testnet-bounty/detail).
 
-**Status: Task 1, Task 2 and Task 3 complete. Final write-up, video and submission remain.**
+**Status: Tasks 1–4 are covered. The 2-minute video and final submission remain.**
+
+See [WRITEUP.md](WRITEUP.md) for Task 4 — the real problems, confusing docs and missing tools I hit.
 
 Network: Solieum public testnet, **chain id 6666**, RPC `https://rpc.testnet.solieum.com/solana`.
 Test SOL has no value. Nothing here uses mainnet funds.
@@ -106,4 +108,4 @@ Full test statements, accounts, and transaction hashes: [`results/task2/local-te
 - The public RPC does not provide `getTransaction` or `getBlock`; the scripts use `getSignatureStatuses` / `getBalance` and the explorer.
 - `getTransactionDetail` is a Solieum-specific RPC method used here to read `blockTime` and `slot`.
 - Transaction timestamps come from the explorer's `blockTime` and are shown in UTC+8.
-- This repository is in progress; the final write-up and video still need to be added.
+- This repository is in progress; the 2-minute screen recording still needs to be added.
