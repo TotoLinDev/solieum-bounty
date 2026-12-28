@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
+import { expectRevert, saveRun } from "./evidence.mjs";
 import ganache from "ganache";
 import { BrowserProvider, ContractFactory } from "ethers";
 
@@ -67,28 +68,39 @@ const setGoal = await contract.setGoal(90);
 await sendStep("setGoal(90) by owner", setGoal);
 record("goal after setGoal(90)", Number(await contract.goal()), 90);
 
-let rejected = false;
-let rejection = "";
-try {
-  await contract.connect(other).setGoal(120);
-} catch (error) {
-  rejected = true;
-  rejection = error.shortMessage || error.message;
-}
-assert.equal(rejected, true, "non-owner setGoal must be rejected");
-record("non-owner setGoal rejected", rejected, true);
-
-let rejectedZero = false;
-try {
-  await contract.logMinutes(0);
-} catch (error) {
-  rejectedZero = true;
-}
-assert.equal(rejectedZero, true, "logMinutes(0) must be rejected");
-record("logMinutes(0) rejected", rejectedZero, true);
+const rejection = await expectRevert(contract.connect(other).setGoal.staticCall(120), "NotOwner");
+record("non-owner setGoal rejected", rejection, "NotOwner");
+const zeroMinutes = await expectRevert(contract.logMinutes.staticCall(0), "InvalidInput");
+record("logMinutes(0) rejected", zeroMinutes, "InvalidInput");
+const zeroGoal = await expectRevert(contract.setGoal.staticCall(0), "InvalidInput");
+record("setGoal(0) rejected", zeroGoal, "InvalidInput");
 
 record("final total", Number(await contract.total()), 45);
 record("final goal", Number(await contract.goal()), 90);
+
+// Rehearse the three demo calls on a fresh local instance using only the owner.
+// Keep its receipts separate from the two-account test above.
+const demo = await factory.deploy();
+await demo.waitForDeployment();
+const rehearsal = { localAddress: await demo.getAddress(), steps: [] };
+for (const [method, value, event, args, minutes, goal] of [
+  ["logMinutes", 30, "Logged", [ownerAddress, 30n, 30n], 30n, 60n],
+  ["logMinutes", 15, "Logged", [ownerAddress, 15n, 45n], 45n, 60n],
+  ["setGoal", 90, "GoalChanged", [ownerAddress, 90n], 45n, 90n],
+]) {
+  const tx = await demo[method](value);
+  const receipt = await tx.wait();
+  assert.equal(receipt.status, 1);
+  const log = receipt.logs.find(item => item.fragment?.name === event);
+  assert.ok(log, "Missing " + event);
+  assert.deepEqual(Array.from(log.args), args);
+  const state = await Promise.all([demo.minutesOf(ownerAddress), demo.total(), demo.goal()]);
+  assert.deepEqual(state, [minutes, minutes, goal]);
+  rehearsal.steps.push({
+    action: method + "(" + value + ")", txHash: tx.hash, event,
+    ownerMinutes: Number(state[0]), total: Number(state[1]), goal: Number(state[2]),
+  });
+}
 
 const result = {
   testEnvironment: "local EVM via ganache 7.9.2 (hardfork shanghai)",
@@ -98,13 +110,15 @@ const result = {
   secondAccount: otherAddress,
   tests,
   transactions,
+  rehearsal,
   rejectedCalls: {
     nonOwnerSetGoal: rejection,
-    logMinutesZero: "rejected (InvalidInput)",
+    logMinutesZero: zeroMinutes,
+    setGoalZero: zeroGoal,
   },
 };
 
-writeFileSync("results/task2/local-test-results.json", JSON.stringify(result, null, 2) + "\n");
+console.log("wrote:", saveRun("task2-local", result));
 console.log(JSON.stringify(result, null, 2));
 await provider.destroy?.();
 await rawProvider.disconnect?.();

@@ -1,5 +1,6 @@
 import { Connection, Keypair, SystemProgram, Transaction } from "@solana/web3.js";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
+import { checkRejection, checkUnaffordable, malaysiaTime, saveRun } from "./evidence.mjs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
@@ -18,6 +19,7 @@ const recipient = Keypair.fromSecretKey(
 ).publicKey;
 
 const balanceBefore = await connection.getBalance(payer.publicKey, "processed");
+checkUnaffordable(balanceBefore, AMOUNT_LAMPORTS);
 const { blockhash, lastValidBlockHeight } = await connection.getLatestBlockhash("processed");
 
 // Intentionally unaffordable: the node should refuse it at admission.
@@ -30,6 +32,7 @@ const transaction = new Transaction({ feePayer: payer.publicKey, blockhash, last
 );
 transaction.sign(payer);
 
+const attemptedAt = new Date();
 const response = await fetch(RPC_URL, {
   method: "POST",
   headers: { "content-type": "application/json" },
@@ -44,7 +47,8 @@ const body = await response.json();
 const balanceAfter = await connection.getBalance(payer.publicKey, "processed");
 
 const result = {
-  attemptedAtUTC8: new Date().toISOString(),
+  attemptedAtUTC: attemptedAt.toISOString(),
+  attemptedAtUTC8: malaysiaTime(attemptedAt),
   rpc: RPC_URL,
   payer: payer.publicKey.toBase58(),
   recipient: recipient.toBase58(),
@@ -54,10 +58,11 @@ const result = {
   blockhash,
   httpStatus: response.status,
   jsonRpcResponse: body,
-  unexpectedSuccess: Object.hasOwn(body, "result"),
+  unexpectedSuccess: Object.hasOwn(body ?? {}, "result"),
 };
 
-const outputPath = process.argv[2] ?? "task1-failure.json";
-writeFileSync(outputPath, `${JSON.stringify(result, null, 2)}\n`);
+const outputPath = saveRun("task1-failure", result, process.argv[2]);
 console.log(JSON.stringify(result, null, 2));
 console.log("wrote:", outputPath);
+checkRejection(result);
+console.log("Confirmed insufficient funds and an unchanged payer balance.");

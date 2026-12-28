@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
+import { expectRevert, saveRun } from "./evidence.mjs";
 import ganache from "ganache";
 import { BrowserProvider, ContractFactory } from "ethers";
 
@@ -45,25 +46,10 @@ async function sendStep(step, tx) {
   return receipt;
 }
 
-let zeroRateRejected = false;
-console.error("testing compute while rate = 0");
-try {
-  await contract.compute.staticCall(10);
-} catch (error) {
-  zeroRateRejected = true;
-}
-assert.equal(zeroRateRejected, true, "compute must reject when rate is 0");
-record("compute rejected while rate = 0", zeroRateRejected, true);
-
-let zeroSetRateRejected = false;
-console.error("testing setRate(0)");
-try {
-  await contract.setRate.staticCall(0);
-} catch (error) {
-  zeroSetRateRejected = true;
-}
-assert.equal(zeroSetRateRejected, true, "setRate(0) must be rejected");
-record("setRate(0) rejected", zeroSetRateRejected, true);
+const uninitialized = await expectRevert(contract.compute.staticCall(10), "InvalidInput");
+record("compute rejected while rate = 0", uninitialized, "InvalidInput");
+const zeroRate = await expectRevert(contract.setRate.staticCall(0), "InvalidInput");
+record("setRate(0) rejected", zeroRate, "InvalidInput");
 
 console.error("sending setRate(2)");
 const setRate = await contract.setRate(2);
@@ -81,14 +67,8 @@ await sendStep("scale(3)", scale);
 record("total after scale(3)", Number(await contract.total()), 3_000_000);
 
 const maxUint64 = 2n ** 64n - 1n;
-let overflowRejected = false;
-try {
-  await contract.scale.staticCall(maxUint64);
-} catch (error) {
-  overflowRejected = true;
-}
-assert.equal(overflowRejected, true, "scale(2^64-1) must revert on overflow");
-record("scale(2^64-1) rejected instead of wrapping", overflowRejected, true);
+const overflow = await expectRevert(contract.scale.staticCall(maxUint64), "Panic", [0x11]);
+record("scale(2^64-1) rejected instead of wrapping", overflow, "Panic");
 
 const result = {
   testEnvironment: "local EVM via ganache 7.9.2 (hardfork shanghai)",
@@ -99,7 +79,7 @@ const result = {
   transactions,
 };
 
-writeFileSync("results/task3/local-test-results.json", JSON.stringify(result, null, 2) + "\n");
+console.log("wrote:", saveRun("task3-local", result));
 console.log(JSON.stringify(result, null, 2));
 await provider.destroy?.();
 await rawProvider.disconnect?.();

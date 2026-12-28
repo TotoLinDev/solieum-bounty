@@ -1,5 +1,6 @@
 import { Connection, Keypair, SystemProgram, Transaction } from "@solana/web3.js";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
+import { malaysiaTime, saveRun } from "./evidence.mjs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
@@ -28,6 +29,7 @@ async function rpc(method, params) {
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
   });
   const body = await response.json();
+  if (!response.ok) throw new Error(`RPC HTTP ${response.status}`);
   if (body.error) throw new Error(JSON.stringify(body.error));
   return body.result;
 }
@@ -66,8 +68,13 @@ for (let i = 1; i <= TRANSFER_COUNT; i += 1) {
   transaction.sign(payer);
 
   const signature = await connection.sendRawTransaction(transaction.serialize());
+  console.log("Submitted:", signature);
   const status = await waitForConfirmed(signature);
   const detail = await rpc("getTransactionDetail", [signature]);
+  if (detail?.status !== "success" || !Number.isSafeInteger(detail.slot) ||
+      detail.slot < 0 || !Number.isSafeInteger(detail.blockTime) || detail.blockTime <= 0) {
+    throw new Error(`Missing or invalid confirmed transaction details for ${signature}`);
+  }
   const blockTime = detail.blockTime;
 
   const row = {
@@ -76,7 +83,7 @@ for (let i = 1; i <= TRANSFER_COUNT; i += 1) {
     slot: detail.slot,
     blockTimeUnix: blockTime,
     timeUTC: new Date(blockTime * 1000).toISOString(),
-    timeUTC8: `${new Date((blockTime + 8 * 3600) * 1000).toISOString().slice(0, 19).replace("T", " ")} UTC+8`,
+    timeUTC8: malaysiaTime(new Date(blockTime * 1000)).slice(0, 19).replace("T", " ") + " UTC+8",
     lamports: TRANSFER_LAMPORTS,
     status: detail.status,
     confirmationStatus: status.confirmationStatus,
@@ -102,8 +109,7 @@ const result = {
   transfers,
 };
 
-const outputPath = process.argv[2] ?? "task1-transfers.json";
-writeFileSync(outputPath, `${JSON.stringify(result, null, 2)}\n`);
+const outputPath = saveRun("task1-transfers", result, process.argv[2]);
 console.log("balance after (lamports):", finalBalance);
 console.log("recipient after (lamports):", recipientFinal);
 console.log("wrote:", outputPath);
