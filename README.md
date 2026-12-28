@@ -1,50 +1,57 @@
-# Solieum Testnet Builder Bounty
+# StudyLog · Solieum Testnet Builder Bounty
 
-My entry for the [Solieum Testnet Builder Bounty](https://dorahacks.io/hackathon/solieum-testnet-bounty/detail): testnet transfers with web3.js, a CradleScript contract, a fix for one of the vulnerable samples, and a write-up of what slowed me down.
+StudyLog records each account’s study minutes and lets the owner set a shared goal. This repository also contains a transfer script, a corrected CradleScript sample and [six findings from the developer workflow](WRITEUP.md).
 
-- 2-minute video: [docs/demo.mp4](docs/demo.mp4) ([script and timings](docs/video-script.md))
-- Task 4 write-up: [WRITEUP.md](WRITEUP.md)
+| [Bounty task](https://dorahacks.io/hackathon/solieum-testnet-bounty/detail) | Evidence | Status |
+|---|---|---|
+| 1 · Transfers on Testnet 6666 | [Three transfers and one rejection](#transfers) | Recorded on 26 December 2026 |
+| 2 · StudyLog on Devnet 1111 | [Source, build and local tests](#studylog) | Public deployment and three calls pending |
+| 3 · Fix a sample | [Original and corrected versions](#sample) | 0 remaining compiler findings |
+| 4 · Developer feedback | [Reproduction notes](WRITEUP.md) | Updated 28 December 2026 |
 
-Everything here runs on the Solieum testnet (chain id 6666), RPC `https://rpc.testnet.solieum.com/solana`. Test SOL only, no mainnet funds.
+[Earlier walkthrough](docs/demo.mp4) · [Recording notes and corrections](docs/video-script.md). This recording covers the local contract tests. A new recording will need to show the Devnet program and calls.
 
-## How to run
+## Run the checks
 
-Node.js 22.18+ and npm.
+Use Node.js 22.18 or later with npm. The following commands run the receipt tests and both local contracts without a wallet or public RPC connection.
 
-```bash
-npm install
-npm run wallet:new     # makes testnet-only keypairs in ~/.solieum-bounty (outside this repo)
-npm run check          # reads slot, genesis hash and version from the RPC
+```sh
+npm ci
+npm test
 ```
 
-Send the printed **payer** address to the [testnet faucet](https://faucet.solieum.com/testnet/) to get 0.1 test SOL.
+To run the transfer demo separately, first check connectivity and generate two test-only keypairs. Use only the printed payer address with the [Testnet faucet](https://faucet.solieum.com/testnet/).
 
-```bash
-npm run task1:transfers   # sends three 0.001 SOL transfers, waits for confirmation, writes results/task1-transfers.json
-npm run task1:fail        # tries an unaffordable transfer, writes results/task1-failure.json
-npm run task2:test        # puts Cradle's EVM bytecode on a local chain and runs the StudyLog tests
-npm run task3:test        # tests the fixed unsafe_math sample
+```sh
+npm run check
+npm run wallet:new
+# After funding the payer with test SOL
+npm run task1:transfers
+npm run task1:fail
 ```
 
-The keypairs are read from `~/.solieum-bounty/`, so they stay out of git. The task2 and task3 tests spin up a temporary ganache chain and need no wallet.
+The last two commands send transactions on **Solieum Testnet 6666**. The scripts read local test keys from `~/.solieum-bounty/`. Never share the key files. New receipts go to timestamped files in the ignored `runs/` directory. The original evidence stays in `results/`.
 
-## Task 1: testnet transfers and an error
+<a id="transfers"></a>
 
-I sent three 0.001 SOL transfers with `@solana/web3.js` 1.99.0 on 2026-12-26 (UTC+8). After each one I checked the signature with `getSignatureStatuses` and the balances with `getBalance`; all three ended up `confirmed`. The slot and `blockTime` in the table come from `getTransactionDetail`.
+## Task 1 · Transfers and rejection
 
-| # | Time (UTC+8) | Slot | Transaction | Block |
-|---:|---|---:|---|---|
-| 1 | 17:29:34 | 1158 | [67frdS34…C8SBp8M](https://explorer.testnet.solieum.com/tx/67frdS34Ehdixa39SWzMNsyDn75pZ5Gv1yGwWhckNARQn5Yf56kimCAsPqzknkCRri88TGxZJgd5U4DigC8SBp8M) | [1158](https://explorer.testnet.solieum.com/block/1158) |
-| 2 | 17:29:38 | 1159 | [5rfv2T5n…Rutkfa](https://explorer.testnet.solieum.com/tx/5rfv2T5n7C4YLPGKyXB2v4NmSMZi4sUPAoSt39anvZQfmZXYHn7f1BpqEVgHfgqJwKgtvCANvbPQxrgGDHRutkfa) | [1159](https://explorer.testnet.solieum.com/block/1159) |
-| 3 | 17:29:44 | 1160 | [3enHnpcH…sZ56GD](https://explorer.testnet.solieum.com/tx/3enHnpcH2ZZNyMzpkNCz6mwX6XScuy23Fssz3SiNM3Suajy76ptN9qEuofUZWwtvK761xG3MXffDdXr783sZ56GD) | [1160](https://explorer.testnet.solieum.com/block/1160) |
+The [transfer script](scripts/task1-transfers.mjs) used `@solana/web3.js` 1.99.0 to send 0.001 test SOL three times through `https://rpc.testnet.solieum.com/solana`. All three transfers reached `confirmed`. The timestamps below come from `getTransactionDetail` on Solieum. The last column links to the separate Solana Devnet transaction that records the block’s settlement.
 
-- Payer: `5d2pPVHLn4VSKQv6FGYUCWa8Ew37e4YhV1JSHt18QZuZ`
-- Recipient: `9S1W3hxbrz4memuVcGNQboQzKhF1oACcRbcpLuxAo1Wj`
-- 0.001 SOL per transfer (1,000,000 lamports)
-- Balance: 100,000,000 → 96,985,000 lamports; recipient 0 → 3,000,000 lamports
-- Raw results: [`results/task1-transfers.json`](results/task1-transfers.json)
+| 26 Dec 2026 (UTC+8) | Transfer | Solieum block | Settlement to Solana |
+|---|---|---:|---|
+| 17:29:34 | [67frdS34…C8SBp8M](https://explorer.testnet.solieum.com/tx/67frdS34Ehdixa39SWzMNsyDn75pZ5Gv1yGwWhckNARQn5Yf56kimCAsPqzknkCRri88TGxZJgd5U4DigC8SBp8M) | [1158](https://explorer.testnet.solieum.com/block/1158) | [Explorer](https://explorer.solana.com/tx/36c73nZ7VDd9xayQEcG7nRn1dA4FBnbX4xbMTKnKA2HWg1At8iGjhHfLMgVHHVZoP5NqBHPBnwSmnYk9XWZwxJny?cluster=devnet) · [Solscan](https://solscan.io/tx/36c73nZ7VDd9xayQEcG7nRn1dA4FBnbX4xbMTKnKA2HWg1At8iGjhHfLMgVHHVZoP5NqBHPBnwSmnYk9XWZwxJny?cluster=devnet) |
+| 17:29:38 | [5rfv2T5n…HRutkfa](https://explorer.testnet.solieum.com/tx/5rfv2T5n7C4YLPGKyXB2v4NmSMZi4sUPAoSt39anvZQfmZXYHn7f1BpqEVgHfgqJwKgtvCANvbPQxrgGDHRutkfa) | [1159](https://explorer.testnet.solieum.com/block/1159) | [Explorer](https://explorer.solana.com/tx/SVfaikqXbX1tieeZpZip2yykjszm6DDXZVnibm5uiRug4UNUwaa9c4LcCN1uaginbZUmDnbEExt85hAoRea9gmk?cluster=devnet) · [Solscan](https://solscan.io/tx/SVfaikqXbX1tieeZpZip2yykjszm6DDXZVnibm5uiRug4UNUwaa9c4LcCN1uaginbZUmDnbEExt85hAoRea9gmk?cluster=devnet) |
+| 17:29:44 | [3enHnpcH…3sZ56GD](https://explorer.testnet.solieum.com/tx/3enHnpcH2ZZNyMzpkNCz6mwX6XScuy23Fssz3SiNM3Suajy76ptN9qEuofUZWwtvK761xG3MXffDdXr783sZ56GD) | [1160](https://explorer.testnet.solieum.com/block/1160) | [Explorer](https://explorer.solana.com/tx/544vKpbk32uxu5LWxGzAjdKVEYeBoazKgoLcemS8v92Azm6Vt4Cr7x7anvCmu8idVkd8ZuhTKH52Sz7pQh8oaGEQ?cluster=devnet) · [Solscan](https://solscan.io/tx/544vKpbk32uxu5LWxGzAjdKVEYeBoazKgoLcemS8v92Azm6Vt4Cr7x7anvCmu8idVkd8ZuhTKH52Sz7pQh8oaGEQ?cluster=devnet) |
 
-I also tried to send 100 SOL from a wallet with 96,985,000 lamports. This is what Solieum returned:
+The [transfer receipts](results/task1-transfers.json) show these balances in lamports. The payer spent 3,000,000 on transfers and 15,000 on fees.
+
+| Account | Before | After |
+|---|---:|---:|
+| Payer `5d2pPVHLn4VSKQv6FGYUCWa8Ew37e4YhV1JSHt18QZuZ` | 100,000,000 | 96,985,000 |
+| Recipient `9S1W3hxbrz4memuVcGNQboQzKhF1oACcRbcpLuxAo1Wj` | 0 | 3,000,000 |
+
+The [rejection script](scripts/task1-failing-transaction.mjs) requested 100 test SOL with only 96,985,000 lamports available. Solieum returned the following error.
 
 ```text
 JSON-RPC error -32002: Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1
@@ -53,19 +60,23 @@ Transfer: insufficient lamports 96980000, need 100000000000
 Program 11111111111111111111111111111111 failed: custom program error: 0x1
 ```
 
-The balance was 96,985,000 lamports before and after, so the rejected call cost nothing. Full response: [`results/task1-failure.json`](results/task1-failure.json).
+The balance was 96,985,000 lamports before and after, so the rejected call cost nothing. See the [full response](results/task1-failure.json).
 
-## Task 2: StudyLog in CradleScript
+The original receipt’s `attemptedAtUTC8` value ends in `Z`, so that timestamp is UTC. It corresponds to 17:30:21.343 in Malaysia. New receipts include both UTC and UTC+8. The script checks the balance before signing and exits with an error unless the RPC reports insufficient lamports with code `-32002` and the balance stays unchanged.
 
-I wrote [`contracts/studylog.cradle`](contracts/studylog.cradle) for this task. The owner sets a study goal. Any address can add its own study minutes, and three read actions return `minutesOf(who)`, `total()` and `goal()`.
+<a id="studylog"></a>
 
-- Built in Solve · Cradle Studio in CradleScript mode
-- `evmOk: true`, `solanaOk: true`, 0 USVE findings
-- solc 0.8.35; EVM bytecode 2,233 bytes; generated Solana program 4,513 bytes
-- Build files: [`results/task2/`](results/task2/) (`studylog.evm.sol`, `studylog.solana.rs`, `abi.json`, `bytecode.txt`, `compile-result.json`)
-- Screenshot: [Cradle Studio compile result](docs/screenshots/cradle-studylog-compiled.png)
+## Task 2 · StudyLog in CradleScript
 
-I could not find a hosted test runner in Studio, so I took the EVM bytecode from Cradle and ran it on a local ganache chain (7.9.2, hardfork shanghai) with ethers 6. That is the setup behind the table below, not a public testnet.
+The [StudyLog contract](contracts/studylog.cradle) stores each account’s minutes independently. Use `minutesOf(who)` to read one account, `total()` for the combined minutes and `goal()` for the current target.
+
+### Build and local checks
+
+The [archived build](results/task2/compile-result.json) from [Cradle Studio](https://cradle.solvelang.com/) reports `evmOk` and `solanaOk` with no USVE findings. The EVM creation bytecode is 2,232 bytes after decoding the hex. The generated [Rust source](results/task2/studylog.solana.rs) is 4,825 UTF-8 bytes (4,513 characters). The size of the deployed Solana program must be measured separately.
+
+[Compile screenshot](docs/screenshots/cradle-studylog-compiled.png) · [Build files](results/task2/) · [Local test receipts](results/task2/local-test-results.json)
+
+`npm run task2:test` loads the archived bytecode into Ganache 7.9.2 with the Shanghai hard fork. The table shows the original two-account run on that temporary EVM. The current tests also check `setGoal(0)` and verify each rejection by its contract error name.
 
 | Step | Result |
 |---|---|
@@ -74,33 +85,41 @@ I could not find a hosted test runner in Studio, so I took the EVM bytecode from
 | `logMinutes(30)` by owner | owner minutes 30, total 30 |
 | `logMinutes(15)` by a second account | that account 15, total 45 |
 | `setGoal(90)` by owner | goal 90 |
-| `setGoal(120)` by a non-owner | rejected |
+| `setGoal(120)` by a non-owner | rejected (`NotOwner`) |
 | `logMinutes(0)` | rejected (`InvalidInput`) |
 
-Full statements, accounts and transaction hashes are in [`results/task2/local-test-results.json`](results/task2/local-test-results.json). Run it with `npm run task2:test`.
+### Public Devnet verification pending
 
-**How would this reach Solieum?** CradleScript compiles to a native Solana program; the `.cradle` file here produced both Solidity and Solana code. Solieum runs a fork of Agave's SVM, so a program compiled for Solana should run unchanged. On Solieum's public networks the program set is fixed at launch: programs are registered when a node starts, not deployed by a transaction. This contract would therefore have to be part of that program set, for example when a chain is launched. After that, a wallet could sign transactions that call its actions. The bounty doesn't ask for a deployment. See the [developer docs](https://solieum.com/developers) and [Solve notes](https://solieum.com/solve).
+The [current task](https://solieum.com/events) requires a separate deployment with **Solieum Devnet (1111)** selected in Studio. It uses [test SEU](https://faucet.solieum.com/). The local EVM address above is valid only inside the local test.
 
-## Task 3: fixing `unsafe_math`
+Rebuild [studylog.cradle](contracts/studylog.cradle) in [Studio](https://cradle.solvelang.com/). Record the network, build output, program address and deployment receipt. Check that the program is live on the [Devnet explorer](https://explorer.solieum.com/). A successful build alone does not establish that it was deployed.
 
-- Original: [`contracts/unsafe_math.original.cradle`](contracts/unsafe_math.original.cradle)
-- Fixed: [`contracts/unsafe_math.fixed.cradle`](contracts/unsafe_math.fixed.cradle)
-- Before: `USVE-DIV-001` (error) for division by `rate`, and `USVE-ARITH-001` (error) for unchecked multiplication in `scale`; plus 4 note-level findings
-- After: 0 findings, `ok: true`, `evmOk: true`, `solanaOk: true`
+The [generated Solana source](results/task2/studylog.solana.rs) uses one state account. Its `Init` sets the owner and a 60-minute goal. Follow the current build’s initialization instructions, then use that same initialized account for all three calls. Use the owner as the signer.
 
-What I changed:
+| Separate call | Expected event | Owner minutes | Total | Goal |
+|---|---|---:|---:|---:|
+| `logMinutes(30)` | `Logged` | 30 | 30 | 60 |
+| `logMinutes(15)` | `Logged` | 45 | 45 | 60 |
+| `setGoal(90)` | `GoalChanged` | 45 | 45 | 90 |
 
-- `compute(x)` did `x / rate`. `rate` starts at 0 and `setRate` accepted 0, so that could divide by zero. I added `ensure(rate > 0, InvalidInput)` and switched to `checked_div`.
-- `scale(x)` did `x * 1000000` with no check. I switched to `checked_mul`.
-- `setRate(0)` now fails early through `ensure(r > 0, InvalidInput)`.
-- I added the `RateSet`, `Computed` and `Scaled` events and a `totalValue()` read action to clear the four notes.
+The table gives **expected** values for a fresh instance. The second half of [the local test](scripts/task2-local-test.mjs) rehearses these three calls on another Ganache instance and checks every event and state change. For Devnet, save a separate successful transaction link for each call and check the resulting state. Keep the deployment and initialization receipts separate from the three calls.
 
-How could the original be abused? Anyone could call `compute` while the rate was still 0, and anyone could pass a huge `x` to `scale` that doesn't fit after multiplying by 1,000,000. In the EVM output these revert with Panic 18 or 17 (Solidity 0.8 adds runtime checks), but the CradleScript source has no such guard and USVE rated both findings High. My fix puts the checks in the source. See [`results/task3/original-behavior-probe.txt`](results/task3/original-behavior-probe.txt).
+<a id="sample"></a>
 
-After the fix, `compute` before setting a rate is rejected; `setRate(0)` is rejected; `setRate(2)` then `compute(10)` returns 5 (also via `totalValue()`); `scale(3)` gives 3,000,000; and `scale(2^64-1)` is rejected instead of wrapping. The deployment and three state-changing transactions are in [`results/task3/local-test-results.json`](results/task3/local-test-results.json); compile results are in [`compile-before.json`](results/task3/compile-before.json) and [`compile-after.json`](results/task3/compile-after.json). Run it with `npm run task3:test`.
+## Task 3 · Fixing `unsafe_math`
 
-## Notes
+The [original](contracts/unsafe_math.original.cradle) produced [two errors and four notes](results/task3/compile-before.json). The [fixed version](contracts/unsafe_math.fixed.cradle) compiled for both targets with [zero findings](results/task3/compile-after.json).
 
-- The public RPC doesn't provide `getTransaction` or `getBlock`, so the scripts use `getSignatureStatuses` / `getBalance` and the explorer.
-- `getTransactionDetail` is a Solieum-specific RPC method. I use it for `blockTime` and `slot`.
-- Times are the explorer's `blockTime`, shown in UTC+8.
+| Finding | Effect in the original sample | Change |
+|---|---|---|
+| `USVE-DIV-001` | Computing with an unset or zero rate could stop the operation. | Check for a positive rate in `setRate` and `compute`, then use `checked_div`. |
+| `USVE-ARITH-001` | A scaled value could exceed the range of a 64-bit unsigned integer. | Use `checked_mul` for the multiplication by 1,000,000. |
+| Four notes | The sample lacked events and a read action. | Add `RateSet`, `Computed`, `Scaled` and `totalValue()`. |
+
+The original EVM build already [reverted on both arithmetic errors](results/task3/original-behavior-probe.txt). The source now states the checks explicitly.
+
+Run `npm run task3:test` to verify that both zero-rate cases return `InvalidInput`, a rate of 2 gives 5 for input 10, and scaling 3 gives 3,000,000. The last check verifies the arithmetic panic code at the upper bound. See the [original local results](results/task3/local-test-results.json).
+
+## Reading the transfer times
+
+The Testnet endpoint used for transfers provided `getSignatureStatuses` and `getBalance`. The [root endpoint](https://rpc.testnet.solieum.com/) provided the slot and block time through `getTransactionDetail`. See [the timing notes](WRITEUP.md#6-getting-a-transaction-time-took-an-extra-step) for details.

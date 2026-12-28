@@ -2,12 +2,12 @@
   "name": "solieum-bounty",
   "version": "1.0.0",
   "description": "My Solieum Testnet Builder Bounty submission: testnet transfers, StudyLog in CradleScript, unsafe_math fix, and a write-up.",
-  "main": "index.js",
   "scripts": {
+    "test": "node --test tests/evidence.test.mjs && npm run task2:test && npm run task3:test",
     "check": "node scripts/check-connection.mjs",
     "wallet:new": "node scripts/create-test-wallets.mjs",
-    "task1:transfers": "node scripts/task1-transfers.mjs results/task1-transfers.json",
-    "task1:fail": "node scripts/task1-failing-transaction.mjs results/task1-failure.json",
+    "task1:transfers": "node scripts/task1-transfers.mjs",
+    "task1:fail": "node scripts/task1-failing-transaction.mjs",
     "task2:test": "node scripts/task2-local-test.mjs",
     "task3:test": "node scripts/task3-local-test.mjs"
   },

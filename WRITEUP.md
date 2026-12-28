@@ -1,24 +1,22 @@
 # What got in the way
 
-This is my Task 4 write-up. All of it happened on 2026-12-26 (UTC+8). Code and results for Tasks 1–3 are in the [README](README.md).
+These observations come from the 26 December 2026 run (UTC+8). The 28 December updates distinguish the original workflow from the current deployment requirement. See the [README](README.md) for the code and receipts.
 
 ## 1. Cradle Studio's certificate had expired
 
 I opened `https://cradle.solvelang.com/` and Chrome gave `ERR_CERT_DATE_INVALID`. `curl` said `SSL certificate problem: certificate has expired`, and `openssl s_client` showed `notAfter=Dec 25 23:59:59 2026 GMT`.
 
-Task 2 and Task 3 both point to this IDE, so my normal browser blocked it. I went through Chrome's "Advanced → Proceed to cradle.solvelang.com (not secure)", and after one reload the files and editor showed up.
+The browser blocked the normal entry point for Tasks 2 and 3. This describes the certificate served on 26 December. A current visit may show a renewed certificate. Certificate expiry monitoring would help protect both the editor and the documentation on this host.
 
-To reproduce: open the Studio URL on 2026-12-26. What would help: renew the certificate; the Docs link uses the same host.
+## 2. The contract test environment changed
 
-## 2. Task 2 asks for test transactions in "Cradle's test environment", but I couldn't find a test runner
+On 26 December the task referred to “Cradle's test environment”. Opening Studio showed Compiler and Deploy & Run, but there was no obvious test runner. I tested the generated EVM bytecode with Ganache and saved [the local results](results/task2/local-test-results.json).
 
-I looked for where the task says to "run test transactions against it in Cradle's test environment". In the Studio I found Compiler and Deploy & Run. I did not find a test runner, a sandbox, or a button for "send a test transaction". The Studio guide covers compiling and deploying and has no testing section. The Deploy panel lists real EVM testnets and Solana clusters that need a wallet, and the same task says this bounty does not involve deploying.
+On 28 December the [bounty page](https://dorahacks.io/hackathon/solieum-testnet-bounty/detail) specified Solieum Devnet 1111, a program address and at least three calls. These are separate from the earlier Ganache run. A dated change note near the task would help participants spot the new evidence requirements.
 
-So I took the EVM bytecode that Cradle produced and tested it on a local ganache chain (7.9.2, hardfork shanghai) with ethers. The StudyLog results and their transaction hashes are in [`results/task2/local-test-results.json`](results/task2/local-test-results.json). A Test tab, or just a note saying a local chain is fine, would make this clearer.
+## 3. In CradleScript, `minutes` is a reserved state-slot name on the EVM target
 
-## 3. CradleScript: `minutes` is a reserved state-slot name on the EVM target
-
-I first had a store field called `minutes: map<address, u64>;`. Compiling gave:
+I first had a store field called `minutes: map<address, u64>;`. The compiler reported the following error.
 
 ```text
 CradleScript parse error: line 11: a state slot cannot be called `minutes` — it is a reserved word in Solidity (EVM), and the code generated there uses the name as it stands.
@@ -28,7 +26,7 @@ I renamed it to `studyMinutes` and it compiled. The message explained the proble
 
 ## 4. CradleScript custom error names need to be declared
 
-I used `ensure(..., InvalidMinutes)` and `InvalidGoal`. The compiler said:
+I used `ensure(..., InvalidMinutes)` and `InvalidGoal`. The compiler returned the following message.
 
 ```text
 CradleScript parse error: unknown error code `InvalidMinutes` — declare it with `error InvalidMinutes;` for a domain-specific revert, or use a built-in (Underpaid, NotOwner, NotAdmin, Overflow, Insufficient, NotAllowed, AlreadyDone, InvalidInput, GoalNotMet, Expired)
@@ -36,20 +34,25 @@ CradleScript parse error: unknown error code `InvalidMinutes` — declare it wit
 
 I switched to the built-in `InvalidInput`. Once again the error message was useful, but I only saw the list of built-in names after I caused it.
 
-## 5. The developer quickstart uses devnet (1111, SEU); the bounty uses testnet (6666, SOL)
+## 5. Two tasks use different networks
 
-`solieum.com/developers` shows a quickstart with `https://rpc.devnet.solieum.com/solana` and a devnet coin called SEU. The `Solieum/solieum-examples` repo is also for devnet chain 1111. The bounty page asks for the public testnet, chain 6666, with test SOL. Both pages are official, so copying the quickstart without checking the network takes you to the wrong chain. I used `https://rpc.testnet.solieum.com/solana` and a separate testnet wallet.
+The [developer quickstart](https://solieum.com/developers) uses Devnet 1111 and test SEU. Copying its endpoint directly into the transfer demo would send Task 1 to the wrong network. Compare the network name, chain ID and faucet before running each task.
 
-What would help: a note on the developer page pointing bounty readers to the testnet RPC.
+| Task | Network | Test currency | Explorer |
+|---|---|---|---|
+| 1 · Transfers | Testnet 6666 | SOL | [Testnet](https://explorer.testnet.solieum.com/) |
+| 2 · Contract deployment and calls | Devnet 1111 | SEU | [Devnet](https://explorer.solieum.com/) |
+
+A chain ID and faucet label next to each example would make the difference clear.
 
 ## 6. Getting a transaction time took an extra step
 
-Task 1 asks for "transaction times". On the public `/solana` endpoint:
+Task 1 asks for "transaction times". On the public `/solana` endpoint I ran into two limitations.
 
-- `getTransaction` and `getBlock` are not available (the bounty page says this);
+- `getTransaction` and `getBlock` are not available.
 - `getSignatureStatuses` gives slot and status but no `blockTime`.
 
-I ended up using `getTransactionDetail` from the API reference on the root endpoint (`https://rpc.testnet.solieum.com/`), which returns `blockTime` and `slot`. I then converted the time to UTC+8. The same method on `/solana` says:
+I ended up using `getTransactionDetail` from the API reference on the root endpoint (`https://rpc.testnet.solieum.com/`), which returns `blockTime` and `slot`. I then converted the time to UTC+8. The same method on `/solana` returned the following error.
 
 ```text
 -32601 method not available through this endpoint: getTransactionDetail (not a method this endpoint forwards)
@@ -57,11 +60,11 @@ I ended up using `getTransactionDetail` from the API reference on the root endpo
 
 That works, but the bounty's quick start doesn't mention it. A two-line note about where to get a timestamp would save people this detour.
 
-## What would help most
+## Suggested improvements
 
-1. Renew the Studio certificate.
-2. Make the Task 2 test step concrete: add a Test tab, or say a local chain is intended.
+1. Monitor certificate expiry for both Studio and its documentation.
+2. Add dated changes to the task description and show an example Devnet receipt.
 3. Add a devnet vs testnet note to the developer quickstart.
 4. Document where to get a transaction timestamp without `getTransaction` or `getBlock`.
 
-Commands and files for everything above are in the repo if you want to retry it.
+The [project instructions](README.md) link to the original receipts and describe how to repeat the local tests.
