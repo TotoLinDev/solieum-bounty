@@ -1,8 +1,16 @@
-# Video notes
+# Recording notes
 
-[`demo.mp4`](demo.mp4) — 2:06, 1280×720, 30 fps, H.264 + AAC.
+The [December 26 walkthrough](demo.mp4) is a historical recording of the Testnet transfers and local EVM tests. It runs for 2:06 at 1280 × 720, 30 fps (H.264 and AAC).
 
-This is the short version. The numbers come from files in `results/`, and the Cradle shot is from my own Studio screen.
+## Corrections to the recording
+
+- **00:35** — The rejection uses a separate script, `task1-failing-transaction.mjs`.
+- **00:55** — The decoded EVM bytecode measures 2,232 bytes. The Rust source contains 4,513 characters or 4,825 UTF-8 bytes. The graphic and narration use the wrong byte counts.
+- **01:14** — Ganache provides local regression checks. The updated task requires a public deployment and three calls on Solieum Devnet 1111.
+
+The [original transcript](https://github.com/TotoLinDev/solieum-bounty/blob/c4af293018274e943d8ae6753111671976601183/docs/video-script.md#transcript) follows the audio, including the errors noted above.
+
+## Original timings
 
 | Time | Section | What's on screen |
 |---|---|---|
@@ -14,12 +22,26 @@ This is the short version. The numbers come from files in `results/`, and the Cr
 | 1:33 – 1:53 | Task 3 | unsafe_math before → after, checked_div / checked_mul |
 | 1:53 – 2:06 | Task 4 + close | six friction points, links to WRITEUP and README |
 
-## Transcript
+## Next screen recording
 
-1. Hello. This is my two-minute walkthrough for the Solieum Testnet Builder Bounty. I will show the three build tasks and the real friction I hit, using only the Solieum public testnet, chain six six six six.
-2. Task one. I wrote a Node script with Solana web three J S, version one. It sends and reads back results using getSignatureStatuses and getBalance. Three transfers of zero point zero zero one S O L landed in slots eleven fifty-eight, eleven fifty-nine and eleven sixty. All were confirmed. The payer balance went from zero point one to zero point zero nine six nine eight five S O L. The transaction and block links are in the repository.
-3. The same script sends a transaction that should fail. It tried to move one hundred S O L while only zero point zero nine seven S O L was available. Solieum refused it at submission with JSON RPC error minus thirty-two thousand and two. The log says: insufficient lamports. Balance before and after stayed the same, so the failed call paid no fee.
-4. Task two. I wrote an original CradleScript contract called StudyLog. An owner sets a study goal, and anyone can log their own minutes. In Cradle Studio it compiled with zero USVE findings for both the E V M and Solana targets. The E V M bytecode is two thousand two hundred thirty-three bytes, and the generated Solana program is four thousand five hundred thirteen bytes.
-5. The Studio did not show a test runner, so I took its E V M bytecode and tested it on a local ganache chain with ethers. The owner logged thirty minutes, a second account logged fifteen, and the total became forty-five. The owner changed the goal to ninety. A non-owner could not change the goal, and logging zero minutes was rejected. All tests passed.
-6. For task three I picked the unsafe math sample. Before the fix, USVE reported two errors: division by a value not proven non-zero, and unchecked multiplication. I added a non-zero guard and checked division, used checked multiplication, and added events plus a total getter. After the fix, USVE reports zero findings, and the tests still pass.
-7. My write-up lists six real friction points, including an expired certificate on Cradle Studio and no visible test environment for task two. The code, transactions, tests and write-up are all linked in the repository. Thank you for watching.
+Record only completed operations. Keep wallet prompts and secret material out of frame.
+
+| Time | What to show |
+|---|---|
+| 0:00–0:10 | StudyLog and the two network names |
+| 0:10–0:31 | Three Testnet transfers and one block’s settlement links |
+| 0:31–0:43 | Rejected transfer, error code and unchanged balance |
+| 0:43–1:00 | CradleScript source and successful build |
+| 1:00–1:30 | Devnet program address and three verified calls, followed by the total and goal |
+| 1:30–1:48 | Corrected sample, warning count and functional checks |
+| 1:48–2:00 | One reproducible issue and the linked write-up |
+
+### Narration draft
+
+1. StudyLog lets each person record study time. Only the owner can change the shared goal. I used two Solieum networks for different tasks.
+2. On Testnet 6666, I sent three transfers of 0.001 test SOL each. They landed in blocks 1158 through 1160. Open a row to compare the transfer time with the separate settlement on Solana Devnet.
+3. A separate script tried to send 100 test SOL. The node reported insufficient funds, and the payer’s balance stayed the same.
+4. Here’s the CradleScript source. It keeps a running total for each account and another for the group. Both minutes and goals must be positive.
+5. **Record after verification only.** Show the program address on Solieum Devnet 1111. Open each successful call and describe its observed result. Show how the final total and goal compare with the [expected values](../README.md#studylog).
+6. The original sample had two arithmetic errors and four notes. With a positive rate check, checked arithmetic, events and a getter, the compiler reports zero findings. The local tests check what happens with valid and invalid inputs.
+7. One issue took an extra step to solve. The status endpoint showed the block but left out its time. The write-up shows how to retrieve it. Thanks for watching.
