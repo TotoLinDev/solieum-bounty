@@ -1,0 +1,23 @@
+[package]
+name = "studylog"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "studylog"
+path = "../results/task2/studylog.solana.rs"
+crate-type = ["cdylib", "lib"]
+
+[[test]]
+name = "studylog_flow"
+path = "studylog_flow.rs"
+
+[dependencies]
+borsh = { version = "=1.5.7", features = ["derive"] }
+solana-program = "=1.18.26"
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
