@@ -72,7 +72,7 @@ The [StudyLog contract](contracts/studylog.cradle) stores each account’s minut
 
 ### Build and local checks
 
-The [archived build](results/task2/compile-result.json) from [Cradle Studio](https://cradle.solvelang.com/) reports `evmOk` and `solanaOk` with no USVE findings. The EVM creation bytecode is 2,232 bytes after decoding the hex. The generated [Rust source](results/task2/studylog.solana.rs) is 4,825 UTF-8 bytes (4,513 characters). The size of the deployed Solana program must be measured separately.
+The [archived build](results/task2/compile-result.json) from [Cradle Studio](https://cradle.solvelang.com/) reports `evmOk` and `solanaOk` with no USVE findings. The EVM creation bytecode is 2,232 bytes after decoding the hex. The generated [Rust source](results/task2/studylog.solana.rs) is 4,825 UTF-8 bytes (4,513 characters). The [native SBF build](program/README.md) produced a 97,624-byte program. The generated Rust handler passed the in-memory test for the same three calls planned for Devnet.
 
 [Compile screenshot](docs/screenshots/cradle-studylog-compiled.png) · [Build files](results/task2/) · [Local test receipts](results/task2/local-test-results.json)
 
