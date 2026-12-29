@@ -88,6 +88,8 @@ The final Cargo lockfile is [`programs/studylog/Cargo.lock`](../programs/studylo
 
 ## Deploy
 
+This section is for a first-time test-only deployment. To verify the already deployed program, use its public Explorer link and the recorded receipts above; there is no need to submit another deployment transaction.
+
 The payer and new program keypair are loaded from `~/.solieum-bounty/` and never written into git:
 
 - `testnet-keypair.json` — the existing test-only signer reused for this devnet deployment

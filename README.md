@@ -2,18 +2,37 @@
 
 My entry for the [Solieum Testnet Builder Bounty](https://dorahacks.io/hackathon/solieum-testnet-bounty/detail): testnet transfers with web3.js, a StudyLog CradleScript contract deployed on the public devnet, a fix for one of the vulnerable samples, and a write-up of what slowed me down.
 
-- 2-minute video: [docs/demo.mp4](docs/demo.mp4) ([script and timings](docs/video-script.md))
+- [Watch the two-minute demo](docs/demo.mp4) · [Chapter guide](docs/video-script.md) · [Inspect the deployed program](https://explorer.solieum.com/address/6bHUGAs1Q9F3scxvjBT6i2jZvWgApDC4yaFBw9gCfm5M)
 - Task 4 write-up: [WRITEUP.md](WRITEUP.md)
 - StudyLog devnet deployment notes: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 
 Task 1 runs on the Solieum testnet (chain id 6666), RPC `https://rpc.testnet.solieum.com/solana`, with test SOL. Task 2's native StudyLog program is deployed on the public devnet (chain id 1111), RPC `https://rpc.devnet.solieum.com/solana`, with test SEU. No mainnet funds or assets are used.
 
-## How to run
+## Verify the submitted evidence
 
-Node.js 22.18+ and npm.
+From a fresh checkout, run this with Node.js 22.18+ and npm. It needs no dependency installation, wallet, network connection or fees.
 
 ```bash
-npm install
+npm run verify
+```
+
+The [verification script](scripts/verify-evidence.mjs) checks the saved receipts against the submitted slots and links, compares the binary with the recorded on-chain hash, and checks the decoded state and test reports. For an independent live check, open the Explorer links in Tasks 1 and 2. The [walkthrough](docs/video-script.md) shows the public deployment at 1:10 and the four calls at 1:19.
+
+## Reproduce the tests
+
+Use a separate checkout for new network runs. They spend test funds and replace the saved receipts with new signatures and slots. The offline verifier checks the original submission snapshot.
+
+For the two local suites, install dependencies and run the tests without a wallet.
+
+```bash
+npm ci
+npm run task2:test
+npm run task3:test
+```
+
+For the optional network runs, follow the [build prerequisites](docs/DEPLOYMENT.md#rebuild-exactly) before building the native program.
+
+```bash
 npm run wallet:new     # makes testnet-only keypairs in ~/.solieum-bounty (outside this repo)
 npm run check          # reads slot, genesis hash and version from the RPC
 ```
@@ -23,11 +42,9 @@ Send the printed **payer** address to the [testnet faucet](https://faucet.solieu
 ```bash
 npm run task1:transfers   # sends three 0.001 SOL transfers, waits for confirmation, writes results/task1-transfers.json
 npm run task1:fail        # tries an unaffordable transfer, writes results/task1-failure.json
-npm run task2:test        # puts Cradle's EVM bytecode on a local chain and runs the StudyLog tests
 npm run task2:build       # builds the native StudyLog SBF program for Solieum's 1.18 runtime
-npm run task2:devnet-deploy  # deploys StudyLog to devnet 1111 with test SEU
+npm run task2:devnet-deploy  # first-time deployment to devnet 1111 with test SEU; not required to verify the existing program
 npm run task2:devnet-test    # calls the deployed SBF program and records real devnet transactions
-npm run task3:test        # tests the fixed unsafe_math sample
 ```
 
 The keypairs are read from `~/.solieum-bounty/`, so they stay out of git. Task 1 needs test SOL from the [testnet faucet](https://faucet.solieum.com/testnet/). The devnet deployment requires test SEU for the local test signer; Backpack is not asked for its private key or recovery phrase. The local task2 and task3 tests spin up a temporary ganache chain and need no wallet.
@@ -41,6 +58,14 @@ I sent three 0.001 SOL transfers with `@solana/web3.js` 1.99.0 on 2026-12-26 (UT
 | 1 | 17:29:34 | 1158 | [67frdS34…C8SBp8M](https://explorer.testnet.solieum.com/tx/67frdS34Ehdixa39SWzMNsyDn75pZ5Gv1yGwWhckNARQn5Yf56kimCAsPqzknkCRri88TGxZJgd5U4DigC8SBp8M) | [1158](https://explorer.testnet.solieum.com/block/1158) |
 | 2 | 17:29:38 | 1159 | [5rfv2T5n…Rutkfa](https://explorer.testnet.solieum.com/tx/5rfv2T5n7C4YLPGKyXB2v4NmSMZi4sUPAoSt39anvZQfmZXYHn7f1BpqEVgHfgqJwKgtvCANvbPQxrgGDHRutkfa) | [1159](https://explorer.testnet.solieum.com/block/1159) |
 | 3 | 17:29:44 | 1160 | [3enHnpcH…sZ56GD](https://explorer.testnet.solieum.com/tx/3enHnpcH2ZZNyMzpkNCz6mwX6XScuy23Fssz3SiNM3Suajy76ptN9qEuofUZWwtvK761xG3MXffDdXr783sZ56GD) | [1160](https://explorer.testnet.solieum.com/block/1160) |
+
+The settlement links below are the L1 commitment transactions listed in each Solieum block's Solana Settlement section (checked 2026-12-29). Solscan may lag on devnet; the Solana Explorer queries the cluster.
+
+| Solieum block | Solana Explorer (devnet) | Solscan (devnet) |
+|---:|---|---|
+| [1158](https://explorer.testnet.solieum.com/block/1158) | [Commitment transaction](https://explorer.solana.com/tx/36c73nZ7VDd9xayQEcG7nRn1dA4FBnbX4xbMTKnKA2HWg1At8iGjhHfLMgVHHVZoP5NqBHPBnwSmnYk9XWZwxJny?cluster=devnet) | [Commitment transaction](https://solscan.io/tx/36c73nZ7VDd9xayQEcG7nRn1dA4FBnbX4xbMTKnKA2HWg1At8iGjhHfLMgVHHVZoP5NqBHPBnwSmnYk9XWZwxJny?cluster=devnet) |
+| [1159](https://explorer.testnet.solieum.com/block/1159) | [Commitment transaction](https://explorer.solana.com/tx/SVfaikqXbX1tieeZpZip2yykjszm6DDXZVnibm5uiRug4UNUwaa9c4LcCN1uaginbZUmDnbEExt85hAoRea9gmk?cluster=devnet) | [Commitment transaction](https://solscan.io/tx/SVfaikqXbX1tieeZpZip2yykjszm6DDXZVnibm5uiRug4UNUwaa9c4LcCN1uaginbZUmDnbEExt85hAoRea9gmk?cluster=devnet) |
+| [1160](https://explorer.testnet.solieum.com/block/1160) | [Commitment transaction](https://explorer.solana.com/tx/544vKpbk32uxu5LWxGzAjdKVEYeBoazKgoLcemS8v92Azm6Vt4Cr7x7anvCmu8idVkd8ZuhTKH52Sz7pQh8oaGEQ?cluster=devnet) | [Commitment transaction](https://solscan.io/tx/544vKpbk32uxu5LWxGzAjdKVEYeBoazKgoLcemS8v92Azm6Vt4Cr7x7anvCmu8idVkd8ZuhTKH52Sz7pQh8oaGEQ?cluster=devnet) |
 
 - Payer: `5d2pPVHLn4VSKQv6FGYUCWa8Ew37e4YhV1JSHt18QZuZ`
 - Recipient: `9S1W3hxbrz4memuVcGNQboQzKhF1oACcRbcpLuxAo1Wj`
