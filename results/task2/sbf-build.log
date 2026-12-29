@@ -1,0 +1,143 @@
+[2026-12-29T00:02:45.206798000Z WARN  cargo_build_sbf] Package 'studylog' has two crate types defined: cdylib and lib. This setting precludes link-time optimizations (LTO). Use cdylib for programs to be deployed and rlib for packages to be imported by other programs as libraries.
+   Compiling typenum v1.20.1
+   Compiling generic-array v0.14.9
+   Compiling serde_core v1.0.230
+   Compiling cfg-if v1.0.5
+   Compiling once_cell v1.21.4
+   Compiling serde v1.0.230
+   Compiling zerocopy v0.8.66
+   Compiling ahash v0.7.9
+   Compiling ahash v0.8.17
+   Compiling cmov v0.5.4
+   Compiling thiserror v1.0.69
+   Compiling zmij v1.0.23
+   Compiling constant_time_eq v0.6.2
+   Compiling bv v0.11.1
+   Compiling serde_json v1.0.157
+   Compiling solana-frozen-abi v1.18.26
+   Compiling memoffset v0.9.1
+   Compiling num-traits v0.2.19
+   Compiling ctutils v0.4.9
+   Compiling blake3 v1.8.9
+   Compiling hashbrown v0.11.2
+   Compiling borsh v1.9.0
+   Compiling lazy_static v1.5.1
+   Compiling arrayvec v0.7.9
+   Compiling log v0.4.35
+   Compiling memchr v2.8.4
+   Compiling either v1.19.0
+   Compiling keccak v0.1.6
+   Compiling bs58 v0.4.0
+   Compiling itoa v1.0.19
+   Compiling borsh v0.9.3
+   Compiling hybrid-array v0.4.16
+   Compiling itertools v0.10.5
+   Compiling bytemuck v1.25.2
+   Compiling solana-program v1.18.26
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.6
+   Compiling digest v0.10.7
+   Compiling block-buffer v0.12.3
+   Compiling crypto-common v0.2.2
+   Compiling sha2 v0.10.9
+   Compiling sha3 v0.10.9
+   Compiling getrandom v0.2.17
+   Compiling serde_bytes v0.11.19
+   Compiling digest v0.11.3
+   Compiling bincode v1.3.3
+Error: Function _RINvMNtCslIHcHUFGY6y_12hybrid_array7from_fnINtB5_5ArrayhINtNtCskrxWAmGLSk1_7typenum4uint4UIntIBT_IBT_IBT_IBT_IBT_IBT_IBT_IBT_IBT_IBT_IBT_IBT_IBT_NtBV_5UTermNtNtBX_3bit2B1ENtB2w_2B0EB2J_EB2J_EB2J_EB2J_EB2J_EB2J_EB2J_EB2J_EB2J_EB2J_EB2J_EB2J_EE11try_from_fnNtNtCsaa1xQnZFbAJ_4core7convert10InfallibleNCINvB2_7from_fnNCNvXsg_B5_BF_NtNtB49_7default7Default7default0E0ECs6LNjC9dIgpc_13crypto_common overflows the maximum allowed frame space by accessing an offset 4096 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 8192 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+Error: Function _RNvXs25_NtCs6LNjC9dIgpc_13crypto_common6hazmatAtj800_NtB6_17SerializableState11deserialize overflows the maximum allowed frame space by accessing an offset 128 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 4224 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+Error: Function _RNvXs25_NtCs6LNjC9dIgpc_13crypto_common6hazmatAtj800_NtB6_17SerializableState9serialize overflows the maximum allowed frame space by accessing an offset 128 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 4224 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+Error: Function _RNvXs26_NtCs6LNjC9dIgpc_13crypto_common6hazmatAtj1000_NtB6_17SerializableState11deserialize overflows the maximum allowed frame space by accessing an offset 4224 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 8320 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+Error: Function _RNvXs26_NtCs6LNjC9dIgpc_13crypto_common6hazmatAtj1000_NtB6_17SerializableState9serialize overflows the maximum allowed frame space by accessing an offset 4224 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 8320 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+Error: Function _RNvXs2P_NtCs6LNjC9dIgpc_13crypto_common6hazmatAyj200_NtB6_17SerializableState11deserialize overflows the maximum allowed frame space by accessing an offset 128 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 4224 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+Error: Function _RNvXs2P_NtCs6LNjC9dIgpc_13crypto_common6hazmatAyj200_NtB6_17SerializableState9serialize overflows the maximum allowed frame space by accessing an offset 128 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 4224 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+Error: Function _RNvXs2Q_NtCs6LNjC9dIgpc_13crypto_common6hazmatAyj400_NtB6_17SerializableState11deserialize overflows the maximum allowed frame space by accessing an offset 4224 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 8320 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+Error: Function _RNvXs2Q_NtCs6LNjC9dIgpc_13crypto_common6hazmatAyj400_NtB6_17SerializableState9serialize overflows the maximum allowed frame space by accessing an offset 4224 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 8320 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+Error: Function _RNvXs2w_NtCs6LNjC9dIgpc_13crypto_common6hazmatAmj400_NtB6_17SerializableState11deserialize overflows the maximum allowed frame space by accessing an offset 128 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 4224 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+Error: Function _RNvXs2w_NtCs6LNjC9dIgpc_13crypto_common6hazmatAmj400_NtB6_17SerializableState9serialize overflows the maximum allowed frame space by accessing an offset 128 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 4224 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+Error: Function _RNvXs2x_NtCs6LNjC9dIgpc_13crypto_common6hazmatAmj800_NtB6_17SerializableState11deserialize overflows the maximum allowed frame space by accessing an offset 4224 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 8320 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+Error: Function _RNvXs2x_NtCs6LNjC9dIgpc_13crypto_common6hazmatAmj800_NtB6_17SerializableState9serialize overflows the maximum allowed frame space by accessing an offset 4224 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 8320 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+Error: Function _RNvXs34_NtCs6LNjC9dIgpc_13crypto_common6hazmatAoj100_NtB6_17SerializableState11deserialize overflows the maximum allowed frame space by accessing an offset 128 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 4224 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+Error: Function _RNvXs35_NtCs6LNjC9dIgpc_13crypto_common6hazmatAoj200_NtB6_17SerializableState11deserialize overflows the maximum allowed frame space by accessing an offset 4224 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 8320 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+Error: Function _RNvXs35_NtCs6LNjC9dIgpc_13crypto_common6hazmatAoj200_NtB6_17SerializableState9serialize overflows the maximum allowed frame space by accessing an offset 128 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 4224 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+   Compiling hashbrown v0.13.2
+   Compiling borsh v0.10.3
+   Compiling studylog v0.1.0 (/Users/totolin/Documents/deepseek harness/solieum-bounty/programs/studylog)
+warning: unexpected `cfg` condition value: `custom-heap`
+  --> src/lib.rs:57:1
+   |
+57 | entrypoint!(process);
+   | ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: no expected values for `feature`
+   = note: using a cfg inside a macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `$crate::custom_heap_default` crate for guidance on how handle this unexpected cfg
+   = help: the macro `$crate::custom_heap_default` may come from an old version of the `solana_program` crate, try updating your dependency with `cargo update -p solana_program`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: `#[warn(unexpected_cfgs)]` on by default
+   = note: this warning originates in the macro `$crate::custom_heap_default` which comes from the expansion of the macro `entrypoint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `custom-panic`
+  --> src/lib.rs:57:1
+   |
+57 | entrypoint!(process);
+   | ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: no expected values for `feature`
+   = note: using a cfg inside a macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `$crate::custom_panic_default` crate for guidance on how handle this unexpected cfg
+   = help: the macro `$crate::custom_panic_default` may come from an old version of the `solana_program` crate, try updating your dependency with `cargo update -p solana_program`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: this warning originates in the macro `$crate::custom_panic_default` which comes from the expansion of the macro `entrypoint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: structure field `dailyGoal` should have a snake case name
+  --> src/lib.rs:36:9
+   |
+36 |     pub dailyGoal: u64,
+   |         ^^^^^^^^^ help: convert the identifier to snake case: `daily_goal`
+   |
+   = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: structure field `totalMinutes` should have a snake case name
+  --> src/lib.rs:37:9
+   |
+37 |     pub totalMinutes: u64,
+   |         ^^^^^^^^^^^^ help: convert the identifier to snake case: `total_minutes`
+
+warning: structure field `studyMinutes` should have a snake case name
+  --> src/lib.rs:38:9
+   |
+38 |     pub studyMinutes: std::collections::BTreeMap<Pubkey, u64>,
+   |         ^^^^^^^^^^^^ help: convert the identifier to snake case: `study_minutes`
+
+warning: structure field `minutesToAdd` should have a snake case name
+  --> src/lib.rs:49:18
+   |
+49 |     LogMinutes { minutesToAdd: u64 },
+   |                  ^^^^^^^^^^^^ help: convert the identifier to snake case: `minutes_to_add`
+
+warning: structure field `newGoal` should have a snake case name
+  --> src/lib.rs:50:15
+   |
+50 |     SetGoal { newGoal: u64 },
+   |               ^^^^^^^ help: convert the identifier to snake case: `new_goal`
+
+warning: `studylog` (lib) generated 7 warnings
+    Finished `release` profile [optimized] target(s) in 7.04s

@@ -4,4 +4,4 @@ node_modules/
 wallet/
 *.keypair.json
 *.secret.json
-
+programs/*/target/

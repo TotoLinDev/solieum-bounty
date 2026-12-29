@@ -4,6 +4,8 @@
 
 This is the short version. The numbers come from files in `results/`, and the Cradle shot is from my own Studio screen.
 
+> **Update 2026-12-29:** this two-minute recording is the 2026-12-26 snapshot. Since then StudyLog's native Solana program has been deployed and called on public devnet 1111, and the friction report was expanded. See [the current README](../README.md), [deployment notes](DEPLOYMENT.md) and [WRITEUP](../WRITEUP.md) for the newer results. The transcript below is kept as recorded.
+
 | Time | Section | What's on screen |
 |---|---|---|
 | 0:00 – 0:12 | Intro | StudyLog · Solieum Testnet Builder Bounty |

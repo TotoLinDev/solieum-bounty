@@ -1,0 +1,19 @@
+[package]
+name = "studylog"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "studylog"
+
+[dependencies]
+borsh = "=0.10.3"
+solana-program = "=1.18.26"
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
+overflow-checks = true
+opt-level = "z"

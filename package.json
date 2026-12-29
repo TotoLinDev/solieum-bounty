@@ -9,6 +9,8 @@
     "task1:transfers": "node scripts/task1-transfers.mjs results/task1-transfers.json",
     "task1:fail": "node scripts/task1-failing-transaction.mjs results/task1-failure.json",
     "task2:test": "node scripts/task2-local-test.mjs",
+    "task2:build": "cargo-build-sbf --arch v0 --manifest-path programs/studylog/Cargo.toml",
+    "task2:devnet-test": "node scripts/task2-devnet-test.mjs",
     "task3:test": "node scripts/task3-local-test.mjs"
   },
   "keywords": [],

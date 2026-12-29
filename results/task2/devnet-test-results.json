@@ -1,0 +1,202 @@
+{
+  "testEnvironment": "Solieum public devnet (chain 1111), SBF program deployed via the upgradeable loader",
+  "rpc": "https://rpc.devnet.solieum.com/solana",
+  "explorer": "https://explorer.solieum.com",
+  "programId": "6bHUGAs1Q9F3scxvjBT6i2jZvWgApDC4yaFBw9gCfm5M",
+  "programExplorer": "https://explorer.solieum.com/address/6bHUGAs1Q9F3scxvjBT6i2jZvWgApDC4yaFBw9gCfm5M",
+  "programDataAddress": "FU5d7WCR3TixYK26uGFXC3zYw1UAKMwefG2e166AbHci",
+  "onChainElfSha256": "38f768212d756cf388b49385cef7764d7a3364724039da4268d9138ceca78435",
+  "stateAccount": "A2fvciNUQUcjzyj8gkHpU3ZKk6aJadRWpj9FACCk6zN3",
+  "stateSeed": "studylog-my7ytaur",
+  "stateExplorer": "https://explorer.solieum.com/address/A2fvciNUQUcjzyj8gkHpU3ZKk6aJadRWpj9FACCk6zN3",
+  "stateSpace": 1077,
+  "stateRentLamports": 8386800,
+  "deployer": "5d2pPVHLn4VSKQv6FGYUCWa8Ew37e4YhV1JSHt18QZuZ",
+  "secondCaller": "AL5ZNZGgJngNsKpiQqC2yez6ZSiRJddR8HyvQo9LgXtk",
+  "finalState": {
+    "owner": "5d2pPVHLn4VSKQv6FGYUCWa8Ew37e4YhV1JSHt18QZuZ",
+    "dailyGoal": 90,
+    "totalMinutes": 45,
+    "studyMinutes": {
+      "5d2pPVHLn4VSKQv6FGYUCWa8Ew37e4YhV1JSHt18QZuZ": 30,
+      "AL5ZNZGgJngNsKpiQqC2yez6ZSiRJddR8HyvQo9LgXtk": 15
+    },
+    "initialized": true
+  },
+  "checks": [
+    {
+      "name": "deployed ELF matches built .so",
+      "actual": "38f768212d756cf388b49385cef7764d7a3364724039da4268d9138ceca78435",
+      "expected": "38f768212d756cf388b49385cef7764d7a3364724039da4268d9138ceca78435",
+      "ok": true
+    },
+    {
+      "name": "initialized",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "name": "initial owner",
+      "actual": "5d2pPVHLn4VSKQv6FGYUCWa8Ew37e4YhV1JSHt18QZuZ",
+      "expected": "5d2pPVHLn4VSKQv6FGYUCWa8Ew37e4YhV1JSHt18QZuZ",
+      "ok": true
+    },
+    {
+      "name": "initial goal",
+      "actual": 60,
+      "expected": 60,
+      "ok": true
+    },
+    {
+      "name": "initial total",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "name": "owner minutes after 30",
+      "actual": 30,
+      "expected": 30,
+      "ok": true
+    },
+    {
+      "name": "total after 30",
+      "actual": 30,
+      "expected": 30,
+      "ok": true
+    },
+    {
+      "name": "second caller minutes",
+      "actual": 15,
+      "expected": 15,
+      "ok": true
+    },
+    {
+      "name": "total after 15 more",
+      "actual": 45,
+      "expected": 45,
+      "ok": true
+    },
+    {
+      "name": "goal after SetGoal(90)",
+      "actual": 90,
+      "expected": 90,
+      "ok": true
+    },
+    {
+      "name": "final total",
+      "actual": 45,
+      "expected": 45,
+      "ok": true
+    },
+    {
+      "name": "final owner minutes",
+      "actual": 30,
+      "expected": 30,
+      "ok": true
+    },
+    {
+      "name": "final second caller minutes",
+      "actual": 15,
+      "expected": 15,
+      "ok": true
+    }
+  ],
+  "transactions": [
+    {
+      "step": "Init (creates state account + sets owner)",
+      "signature": "2xnZ5cyAyPXrj6irHTrMjXtDMogWiAasFeRiWc9fcJfVoKvtDd1auQPmSUzRE89UGo3DRMe5wrJGEopttoGiWBKS",
+      "explorerTx": "https://explorer.solieum.com/tx/2xnZ5cyAyPXrj6irHTrMjXtDMogWiAasFeRiWc9fcJfVoKvtDd1auQPmSUzRE89UGo3DRMe5wrJGEopttoGiWBKS",
+      "slot": 3099,
+      "blockTimeUnix": 1798503947,
+      "timeUTC": "2026-12-29T00:25:47.000Z",
+      "timeUTC8": "2026-12-29 08:25:47 UTC+8",
+      "status": "success",
+      "confirmationStatus": "confirmed",
+      "feePayer": "5d2pPVHLn4VSKQv6FGYUCWa8Ew37e4YhV1JSHt18QZuZ",
+      "fee": 700,
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 6bHUGAs1Q9F3scxvjBT6i2jZvWgApDC4yaFBw9gCfm5M invoke [1]",
+        "Program 6bHUGAs1Q9F3scxvjBT6i2jZvWgApDC4yaFBw9gCfm5M consumed 1744 of 1400000 compute units",
+        "Program 6bHUGAs1Q9F3scxvjBT6i2jZvWgApDC4yaFBw9gCfm5M success"
+      ]
+    },
+    {
+      "step": "LogMinutes(30) by owner",
+      "signature": "5GtAajhsUP73FTvx44RVnHDNXAqdFuq4ZbMN19UEGAMKqK3dPVa4z7hP8KzEd61tu4uqEMCMUz8HwPfSHnnNhP5X",
+      "explorerTx": "https://explorer.solieum.com/tx/5GtAajhsUP73FTvx44RVnHDNXAqdFuq4ZbMN19UEGAMKqK3dPVa4z7hP8KzEd61tu4uqEMCMUz8HwPfSHnnNhP5X",
+      "slot": 3100,
+      "blockTimeUnix": 1798503953,
+      "timeUTC": "2026-12-29T00:25:53.000Z",
+      "timeUTC8": "2026-12-29 08:25:53 UTC+8",
+      "status": "success",
+      "confirmationStatus": "confirmed",
+      "feePayer": "5d2pPVHLn4VSKQv6FGYUCWa8Ew37e4YhV1JSHt18QZuZ",
+      "fee": 700,
+      "logs": [
+        "Program 6bHUGAs1Q9F3scxvjBT6i2jZvWgApDC4yaFBw9gCfm5M invoke [1]",
+        "Program log: EVENT Logged 5d2pPVHLn4VSKQv6FGYUCWa8Ew37e4YhV1JSHt18QZuZ 30 30",
+        "Program 6bHUGAs1Q9F3scxvjBT6i2jZvWgApDC4yaFBw9gCfm5M consumed 14760 of 1400000 compute units",
+        "Program 6bHUGAs1Q9F3scxvjBT6i2jZvWgApDC4yaFBw9gCfm5M success"
+      ]
+    },
+    {
+      "step": "Fund second test caller",
+      "signature": "59hWx1cmTGUjMJWnCJqZwosJwGN9gvw9V4UrVHSWLTp9SFVZ5q4G4D9LhCJmyZdKGo6iEUVGV3g9xkaozhpTr66B",
+      "explorerTx": "https://explorer.solieum.com/tx/59hWx1cmTGUjMJWnCJqZwosJwGN9gvw9V4UrVHSWLTp9SFVZ5q4G4D9LhCJmyZdKGo6iEUVGV3g9xkaozhpTr66B",
+      "slot": 3101,
+      "blockTimeUnix": 1798503961,
+      "timeUTC": "2026-12-29T00:26:01.000Z",
+      "timeUTC8": "2026-12-29 08:26:01 UTC+8",
+      "status": "success",
+      "confirmationStatus": "confirmed",
+      "feePayer": "5d2pPVHLn4VSKQv6FGYUCWa8Ew37e4YhV1JSHt18QZuZ",
+      "fee": 700,
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ]
+    },
+    {
+      "step": "LogMinutes(15) by second caller",
+      "signature": "LPvjxVTPqYzruXe21wYRypdvg58BK7q6nE79kUwhxuCmHSAMbjeggc6dL5vRnVt1SUvcgQy4YZuL7awSaQWe2d4",
+      "explorerTx": "https://explorer.solieum.com/tx/LPvjxVTPqYzruXe21wYRypdvg58BK7q6nE79kUwhxuCmHSAMbjeggc6dL5vRnVt1SUvcgQy4YZuL7awSaQWe2d4",
+      "slot": 3102,
+      "blockTimeUnix": 1798503964,
+      "timeUTC": "2026-12-29T00:26:04.000Z",
+      "timeUTC8": "2026-12-29 08:26:04 UTC+8",
+      "status": "success",
+      "confirmationStatus": "confirmed",
+      "feePayer": "AL5ZNZGgJngNsKpiQqC2yez6ZSiRJddR8HyvQo9LgXtk",
+      "fee": 700,
+      "logs": [
+        "Program 6bHUGAs1Q9F3scxvjBT6i2jZvWgApDC4yaFBw9gCfm5M invoke [1]",
+        "Program log: EVENT Logged AL5ZNZGgJngNsKpiQqC2yez6ZSiRJddR8HyvQo9LgXtk 15 15",
+        "Program 6bHUGAs1Q9F3scxvjBT6i2jZvWgApDC4yaFBw9gCfm5M consumed 15719 of 1400000 compute units",
+        "Program 6bHUGAs1Q9F3scxvjBT6i2jZvWgApDC4yaFBw9gCfm5M success"
+      ]
+    },
+    {
+      "step": "SetGoal(90) by owner",
+      "signature": "3UMTDkTGSzgwvMXCpQyXZ79jr2cp7spKq2Sw8HoCR3MLJTM5KBXz9N9mev4XXV3fEPTWdVbCyXoBe9XU3xYnwe7X",
+      "explorerTx": "https://explorer.solieum.com/tx/3UMTDkTGSzgwvMXCpQyXZ79jr2cp7spKq2Sw8HoCR3MLJTM5KBXz9N9mev4XXV3fEPTWdVbCyXoBe9XU3xYnwe7X",
+      "slot": 3103,
+      "blockTimeUnix": 1798503971,
+      "timeUTC": "2026-12-29T00:26:11.000Z",
+      "timeUTC8": "2026-12-29 08:26:11 UTC+8",
+      "status": "success",
+      "confirmationStatus": "confirmed",
+      "feePayer": "5d2pPVHLn4VSKQv6FGYUCWa8Ew37e4YhV1JSHt18QZuZ",
+      "fee": 700,
+      "logs": [
+        "Program 6bHUGAs1Q9F3scxvjBT6i2jZvWgApDC4yaFBw9gCfm5M invoke [1]",
+        "Program log: EVENT GoalChanged 5d2pPVHLn4VSKQv6FGYUCWa8Ew37e4YhV1JSHt18QZuZ 90",
+        "Program 6bHUGAs1Q9F3scxvjBT6i2jZvWgApDC4yaFBw9gCfm5M consumed 15216 of 1400000 compute units",
+        "Program 6bHUGAs1Q9F3scxvjBT6i2jZvWgApDC4yaFBw9gCfm5M success"
+      ]
+    }
+  ]
+}
