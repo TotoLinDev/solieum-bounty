@@ -1,10 +1,12 @@
 # Solieum Testnet Builder Bounty
 
-My entry for the [Solieum Testnet Builder Bounty](https://dorahacks.io/hackathon/solieum-testnet-bounty/detail): testnet transfers with web3.js, a StudyLog CradleScript contract deployed on the public devnet, a fix for one of the vulnerable samples, and a write-up of what slowed me down.
+StudyLog is a project built around the tasks of the [Solieum Testnet Builder Bounty](https://dorahacks.io/hackathon/solieum-testnet-bounty/detail): testnet transfers with web3.js, a StudyLog CradleScript contract deployed on the public devnet, a fix for one of the vulnerable samples, and a write-up of what slowed me down.
 
-- [Watch the two-minute demo](docs/demo.mp4) · [Chapter guide](docs/video-script.md) · [Inspect the deployed program](https://explorer.solieum.com/address/6bHUGAs1Q9F3scxvjBT6i2jZvWgApDC4yaFBw9gCfm5M)
+- [Watch the StudyLog demo on YouTube](https://youtu.be/_yE9wpvoonU) · [Chapter guide](docs/video-script.md) · [Inspect the deployed program](https://explorer.solieum.com/address/6bHUGAs1Q9F3scxvjBT6i2jZvWgApDC4yaFBw9gCfm5M)
 - Task 4 write-up: [WRITEUP.md](WRITEUP.md)
 - StudyLog devnet deployment notes: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+
+The animated project showcase includes AI-assisted visuals and synthesized English narration; it is not an official competition submission video.
 
 Task 1 runs on the Solieum testnet (chain id 6666), RPC `https://rpc.testnet.solieum.com/solana`, with test SOL. Task 2's native StudyLog program is deployed on the public devnet (chain id 1111), RPC `https://rpc.devnet.solieum.com/solana`, with test SEU. No mainnet funds or assets are used.
 
@@ -16,7 +18,7 @@ From a fresh checkout, run this with Node.js 22.18+ and npm. It needs no depende
 npm run verify
 ```
 
-The [verification script](scripts/verify-evidence.mjs) checks the saved receipts against the submitted slots and links, compares the binary with the recorded on-chain hash, and checks the decoded state and test reports. For an independent live check, open the Explorer links in Tasks 1 and 2. The [walkthrough](docs/video-script.md) shows the public deployment at 1:10 and the four calls at 1:19.
+The [verification script](scripts/verify-evidence.mjs) checks the saved receipts against the submitted slots and links, compares the binary with the recorded on-chain hash, and checks the decoded state and test reports. For an independent live check, open the Explorer links in Tasks 1 and 2. The [walkthrough](docs/video-script.md) shows the public deployment at 0:38 and the four calls at 0:48.
 
 ## Reproduce the tests
 
